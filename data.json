@@ -2296,13 +2296,13 @@
             "el": "Leadership commitment",
             "name": "No. of coaches & lean multipliers",
             "q": [
-              "Silver Star Agile Masters 03",
+              "Silver Star Agile Masters 05",
               "BPS Assessors 02",
-              "Speed week coaches 01",
+              "Speed week coaches 03",
               "BLDP 01"
             ],
-            "kpi": "No. of coaches",
-            "target": "7",
+            "kpi": "No. of coaches (BLDP 1 · Speed week 3 · Silver Star AM 5 · Assessor 2 · VSDiA training 1)",
+            "target": "12",
             "ytd": "",
             "new": true
           },
@@ -2353,12 +2353,12 @@
             "name": "Reward & recognition",
             "q": [
               "CIP savings 0.25 mINR",
-              "0.50 mINR",
               "0.75 mINR",
-              "1 mINR"
+              "1 mINR",
+              "1.5 mINR"
             ],
             "kpi": "CIP savings",
-            "target": ">1 mINR",
+            "target": ">1.5 mINR",
             "ytd": "",
             "new": false
           }
@@ -2419,13 +2419,13 @@
             "el": "Waste-free, stable flow",
             "name": "TPM maturity ≥ Level 3",
             "q": [
-              "MAEs at S4: xx/44",
-              "MAEs at S4: xx/44",
-              "MAEs at S4: xx/44",
-              "MAEs at S4: xx/44"
+              "MAEs at S4: 09/45",
+              "12/45",
+              "12/45",
+              "12/45"
             ],
             "kpi": "No. of MAEs at S4",
-            "target": "44",
+            "target": "45",
             "ytd": "",
             "new": true
           },
@@ -2447,13 +2447,13 @@
             "el": "CIP in indirect areas",
             "name": "Indirect area coverage under VSDiA",
             "q": [
-              "No. of VSDiA: 1",
-              "2",
+              "No. of VSDiA: 2",
               "4",
-              "5"
+              "6",
+              "7"
             ],
-            "kpi": "No. of VSDiA",
-            "target": "5",
+            "kpi": "No. of VSDiA (HRL, TEF, LOG, QMM, PUQ, CTG)",
+            "target": "7",
             "ytd": "",
             "new": false
           }
