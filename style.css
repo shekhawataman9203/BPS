@@ -1196,3 +1196,24 @@ body.factcheck #topbar { visibility: visible; }
 /* fact check: its title strip and panel sit below the top bar */
 #factcheck .fc-bug { top: calc(var(--top-h) + 10px) !important; }
 #factcheck .fc-panel { top: calc(var(--top-h) + 6vh) !important; }
+/* note box (one line, e.g. Digital Twin) */
+.gl-box-note { background: linear-gradient(90deg, #E8F6EC, #F4FBF6); border: 2px solid #1E9E3C; border-radius: 10px; box-shadow: 0 8px 22px rgba(30,158,60,.2); }
+.gl-box-note li { color: #12161C; font-size: 1.7cqw; font-weight: 600; } .gl-box-note li strong { color: #1E9E3C; font-weight: 900; }
+.gl-box-note li::before { content: "✅ "; }
+/* bar chart: BPS maturity score by plant */
+.gl-bars { position: absolute; z-index: 3; display: flex; flex-direction: column; font-family: Arial, Helvetica, sans-serif; background: linear-gradient(170deg, #F4F8FD, #E9F1FA); border: 2px solid #1673C4; border-radius: 12px; padding: 1.4% 2%; box-shadow: 0 12px 30px rgba(22,115,196,.2); opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .6s var(--ease); }
+.gl-bars.on { opacity: 1; transform: none; }
+.gb-title { margin: 0 0 .4em; font-size: 1.8cqw; font-weight: 800; color: #12161C; }
+.gb-plot { flex: 1; display: flex; align-items: flex-end; gap: 2.4%; padding: 3% 1% 7%; border-bottom: 2px solid #9fb3c8; }
+.gb-col { flex: 1; height: 100%; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.gb-bar { position: relative; width: 70%; height: var(--h); border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #6FA8E6, #2F6FB8); transform: scaleY(0); transform-origin: bottom; }
+.gl-bars.on .gb-bar { animation: giGrow .8s cubic-bezier(.2,1.2,.4,1) forwards; animation-delay: calc(.2s + var(--k) * .12s); }
+.gb-bar b { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -.3em); font-size: 1.7cqw; color: #12161C; }
+.gb-col em { position: absolute; bottom: -2.2em; font-style: normal; font-weight: 800; font-size: 1.45cqw; color: #12161C; }
+.gb-col.home .gb-bar { background: linear-gradient(180deg, #4CC26A, #1E9E3C); }
+.gb-col.home em { color: #1E9E3C; }
+.gb-win { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -2.4em) scale(.4); white-space: nowrap; padding: .3em .8em; border-radius: 6px; background: #12161C; color: #FFD34D; font-weight: 900; font-size: 1.5cqw; opacity: 0; transition: opacity .4s, transform .6s cubic-bezier(.2,1.6,.4,1); }
+.gl-bars.win .gb-win { opacity: 1; transform: translate(-50%, -2.4em); }
+.gl-bars.win .gb-col.home .gb-bar { box-shadow: 0 0 0 4px rgba(30,158,60,.25), 0 0 30px rgba(30,158,60,.6); }
+.gb-plot { padding-top: 9%; }
+.gb-title { text-align: right; }

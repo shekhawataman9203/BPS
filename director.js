@@ -58,6 +58,7 @@ export const CHAPTERS = [
   { id: 'gl_twin', run: 'glMonth', month: 'twin', title: 'Digital Twin', loc: 'floor', dur: 30, stepped: true },
   { id: 'gl_vision', run: 'glMonth', month: 'vision', title: 'VE Vision', loc: 'floor', dur: 30, stepped: true },
   { id: 'gl_award', run: 'glMonth', month: 'award', title: 'Mobility Award', loc: 'floor', dur: 30, stepped: true },
+  { id: 'gl_maturity', run: 'glMonth', month: 'maturity', title: 'BPS Maturity Score', loc: 'floor', dur: 30, stepped: true },
   { id: 'factcheck', title: 'BPS Fact Check', sub: 'The JaP Newsroom', loc: 'studio', dur: 900, stepped: true },
   { id: 'future', title: '2027 Future · Goal', sub: 'Back through the gate, into the plant of 2027', loc: 'gate', dur: 40, stepped: true },
   { id: 'kpr', run: 'tBoard', board: 0, title: 'Target KPR', loc: 'floor', dur: 30, stepped: true },
@@ -527,7 +528,7 @@ export class Director {
   prevBoard(m) {
     const G = this.app.data.glimpses, boards = this.app.factory.glBoards || [], have = JSON.parse(document.getElementById('glimpse-images')?.textContent || '{}');
     const part = G.months[m]?.part || 1;
-    for (let k = m - 1; k >= 0; k--) { const M = G.months[k]; if ((M.part || 1) === part && boards[k] && M.images.some(im => have[im.src])) return k; }
+    for (let k = m - 1; k >= 0; k--) { const M = G.months[k]; if ((M.part || 1) === part && boards[k] && (M.bars || M.images.some(im => have[im.src]))) return k; }
     return -1;
   }
   stageMonth(ch) {
@@ -603,7 +604,7 @@ export class Director {
     const have = JSON.parse(document.getElementById('glimpse-images')?.textContent || '{}');
     const m = G.months.findIndex(M => M.mark === ch.month), M = G.months[m], b = boards[m];
     this.mark(ch.month);
-    if (!M || !b || !M.images.some(im => have[im.src])) return this.advance(ctx);
+    if (!M || !b || !(M.bars || M.images.some(im => have[im.src]))) return this.advance(ctx);
     ui.glimpses('close'); ui.glimpses('gemba', null);
     ctx.cap(`Gemba walk · ${M.month}`, { hold: 400 });
     await this.walkToBoard(ctx, b, this.prevBoard(m) < 0 && (M.part || 1) === 1 ? 'wall' : null);
@@ -625,6 +626,7 @@ export class Director {
       await this.waitStep(ctx);
       if (im.zoom) { ui.glimpses('zoom', m, i); c.ph.gesture('point', 2.2, { target: V(b.x, b.y + 0.4, b.z) }); await this.waitStep(ctx); } // zoom into a chart, highlight
     }
+    if (M.bars) { ui.glimpses('bars', m); await this.waitStep(ctx); ui.glimpses('bars-win', m); c.ph.gesture('point', 2.2, { target: V(b.x - 1.2, b.y, b.z) }); await this.waitStep(ctx); } // bar chart, then the winner
     if (M.improve) { ui.glimpses('improve', m); c.ph.gesture('point', 2.2, { target: V(b.x + 1.4, b.y, b.z) }); await this.waitStep(ctx); } // improvement staircase
     if (M.box) for (let k = 0; k < M.box.items.length; k++) { ui.glimpses('point', m, k); await this.waitStep(ctx); } // box: one item per Next
     if (ch.month === 'dsm') {

@@ -1199,11 +1199,24 @@
             ]
           }
         ],
-        "mark": "twin"
+        "mark": "twin",
+        "box": {
+          "title": "",
+          "slot": [
+            18,
+            84,
+            64,
+            9
+          ],
+          "style": "note",
+          "items": [
+            "1st time achieved **Level 3** in standardized shipping process"
+          ]
+        }
       },
       {
         "month": "Vision Workshop",
-        "event": "VE Vision 2030 · co-created with the HigP team",
+        "event": "VE & NHA Vision 2030 · co-created with the HigP team",
         "part": 2,
         "images": [
           {
@@ -1249,9 +1262,39 @@
                 10.8
               ]
             }
+          },
+          {
+            "src": "nha-vision-2030.jpg",
+            "caption": "NHA Vision 2030",
+            "slot": [
+              51,
+              20,
+              47,
+              70
+            ],
+            "pushes": {
+              "2": [
+                2,
+                20,
+                47,
+                70
+              ],
+              "0": [
+                41.2,
+                22.0,
+                3.8,
+                9.5
+              ],
+              "1": [
+                45.0,
+                22.0,
+                3.8,
+                9.5
+              ]
+            }
           }
         ],
-        "slideEvent": "VE Vision 2030 · co-created with HigP",
+        "slideEvent": "VE & NHA Vision 2030 · co-created with HigP",
         "mark": "vision"
       },
       {
@@ -1346,6 +1389,55 @@
         },
         "part": 2,
         "mark": "award"
+      },
+      {
+        "month": "BPS Maturity Score 2026",
+        "event": "BPS Maturity Score 2026 · ROIN plants",
+        "slideEvent": "BPS Maturity Score 2026 · BPS assessment, ROIN plants",
+        "part": 2,
+        "mark": "maturity",
+        "images": [],
+        "bars": {
+          "title": "BPS assessment score",
+          "slot": [
+            8,
+            19,
+            84,
+            74
+          ],
+          "home": "JaP",
+          "win": "#1 in ROIN",
+          "data": [
+            [
+              "JaP",
+              2.42
+            ],
+            [
+              "NhP1",
+              2.34
+            ],
+            [
+              "BidP",
+              2.32
+            ],
+            [
+              "NaP",
+              2.31
+            ],
+            [
+              "GanP",
+              2.28
+            ],
+            [
+              "NhP2",
+              2.25
+            ],
+            [
+              "ChiP",
+              2.2
+            ]
+          ]
+        }
       }
     ]
   },

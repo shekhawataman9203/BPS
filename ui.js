@@ -274,10 +274,10 @@ export class UI {
       $('.gl-m-title', sec).textContent = M.month; $('.gl-m-event', sec).textContent = M.event;
       // prepare the slide for this month, all photos hidden
       $('.gl-s-title', sec).textContent = G.title; $('.gl-s-event', sec).textContent = M.slideEvent ?? M.event; $('.gl-s-logo', sec).src = $('#bpsLogoImg').src;
-      items().forEach(e => e.remove()); slide.querySelectorAll('.gl-box, .gl-tag, .gl-cross, .gl-arrow, .gl-digi, .gl-improve, .gl-hl, .gl-headbg').forEach(e => e.remove());
+      items().forEach(e => e.remove()); slide.querySelectorAll('.gl-box, .gl-tag, .gl-cross, .gl-arrow, .gl-digi, .gl-improve, .gl-hl, .gl-headbg, .gl-bars').forEach(e => e.remove());
       if (M.box) {
         // content box whose items appear one per Next
-        const bx = h('div', { class: 'gl-box' + (M.box.style ? ' gl-box-' + M.box.style : '') }, h('p', { class: 'gl-box-title' }, M.box.title), h('ul', {}, M.box.items.map(t => h('li', {}, t))));
+        const bx = h('div', { class: 'gl-box' + (M.box.style ? ' gl-box-' + M.box.style : '') }, h('p', { class: 'gl-box-title' }, M.box.title), h('ul', {}, M.box.items.map(t => h('li', {}, rich(t)))));
         place(bx, M.box.slot); slide.append(bx);
       }
       M.images.forEach((im, i) => {
@@ -288,6 +288,22 @@ export class UI {
         if (im.tag) { const tg = h('span', { class: 'gl-tag', 'data-i': i }, im.tag); tg.style.left = im.slot[0] + '%'; tg.style.top = im.slot[1] + '%'; slide.append(tg); }
       });
       set(b === 'nocard' ? 'slide' : 'month'); return;
+    }
+    if (action === 'bars' || action === 'bars-win') {
+      // bar chart (e.g. BPS maturity score by plant), the home plant highlighted
+      const B = M.bars; if (!B) return;
+      set('slide'); sec.classList.remove('focus');
+      let w = slide.querySelector('.gl-bars');
+      if (!w) {
+        const vals = B.data.map(x => x[1]), hi = Math.max(...vals), lo = Math.min(...vals) - (hi - Math.min(...vals)) * 0.6;
+        w = h('div', { class: 'gl-bars' }, h('p', { class: 'gb-title' }, '📊 ', B.title),
+          h('div', { class: 'gb-plot' }, B.data.map(([n, v], k) => h('div', { class: 'gb-col' + (n === B.home ? ' home' : ''), style: `--k:${k};--h:${(12 + 88 * (v - lo) / (hi - lo)).toFixed(1)}%` },
+            h('div', { class: 'gb-bar' }, h('b', {}, v.toFixed(2)), n === B.home ? h('span', { class: 'gb-win' }, '🏆 ', B.win) : null), h('em', {}, n)))));
+        place(w, B.slot); slide.append(w);
+      }
+      void w.offsetWidth; w.classList.add('on');
+      if (action === 'bars-win') { w.classList.add('win'); const col = w.querySelector('.gb-col.home'); if (col) { const r = col.getBoundingClientRect(), sr = slide.getBoundingClientRect(); setTimeout(() => this.crackers(slide, [[(r.left - sr.left) / sr.width * 100, (r.top - sr.top) / sr.height * 100, r.width / sr.width * 100, r.height / sr.height * 100]], 2600), 400); } }
+      return;
     }
     if (action === 'improve') {
       // incremental improvement: a staircase, quarter by quarter, with an arrow climbing it
