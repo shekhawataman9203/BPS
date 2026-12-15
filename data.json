@@ -1895,8 +1895,8 @@
       }
     ],
     "audit": {
-      "claimPct": 85,
-      "claim": "BPS is claiming they have completed and achieved 85% of their tasks in 2026.",
+      "claimPct": 86,
+      "claim": "BPS is claiming they have completed and achieved 86% of their tasks in 2026.",
       "source": "BPS department, PD Workshop 2026",
       "check": "Let's check it against the BPS GO!+ Roadmap 2026, row by row.",
       "blocks": [

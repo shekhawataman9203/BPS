@@ -415,7 +415,7 @@ export class UI {
       say.textContent = C.anchor || ''; pop(say);
     }
   }
-  // the 85% audit: 'claim' | 'start' (roadmap check opens) | 'kpi' n (reveal KPI n) | 'result' | 'verdict'
+  // the 86% audit: 'claim' | 'start' (roadmap check opens) | 'kpi' n (reveal KPI n) | 'result' | 'verdict'
   fcAudit(action, n) {
     const el = $('#factcheck'), F = this.data.factCheck, A0 = F.audit; if (!el || !A0) return;
     // tasks mode: the blocks come straight from the roadmap; each row is one roadmap element with its quarterly tasks
