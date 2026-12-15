@@ -2258,8 +2258,8 @@
           {
             "icon": "🧭",
             "label": "Coaches & Lean Multipliers",
-            "big": "7",
-            "sub": "BLDP 1 · SW Coach 1 · Silver-star Agile Master 3 · BPS Assessor 2",
+            "big": "14",
+            "sub": "BLDP 1 · Speed week coach 3 · Silver Star Agile Master 8 · BPS Assessor 2",
             "unit": "nos",
             "delta": {
               "dir": "up",
@@ -2306,7 +2306,7 @@
           {
             "icon": "🗺️",
             "label": "VSDiA Projects",
-            "big": "5",
+            "big": "7",
             "sub": "Projects",
             "delta": {
               "dir": "up",
