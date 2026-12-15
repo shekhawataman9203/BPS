@@ -108,7 +108,7 @@
                 "kpi": "DLR maturity",
                 "target": ">80%",
                 "ytd": "65%",
-                "status": "ok",
+                "status": "behind",
                 "statusPct": 65,
                 "fcLabel": "DLR maturity"
               },
@@ -199,7 +199,7 @@
                 "target": ">90%",
                 "ytd": "79%",
                 "status": "behind",
-                "statusPct": 43,
+                "statusPct": 60,
                 "fcLabel": "Agile projects (Scrum + SW)"
               },
               {
@@ -417,7 +417,7 @@
                 "target": "6",
                 "ytd": "6",
                 "status": "ok",
-                "statusPct": 90,
+                "statusPct": 100,
                 "fcLabel": "No. of internal health checks"
               }
             ]
@@ -1911,8 +1911,8 @@
       }
     ],
     "audit": {
-      "claimPct": 76,
-      "claim": "BPS is claiming they have completed and achieved 76% of their tasks in 2026.",
+      "claimPct": 78,
+      "claim": "BPS is claiming they have completed and achieved 78% of their tasks in 2026.",
       "source": "BPS department, PD Workshop 2026",
       "check": "Let's check it against the BPS GO!+ Roadmap 2026, row by row.",
       "blocks": [
