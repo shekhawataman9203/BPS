@@ -2222,7 +2222,7 @@
             "group": 0,
             "icon": "⏱️",
             "label": "Stable Flow · improved TPT",
-            "big": "8.8 days",
+            "big": "8.5 days",
             "sub": "NHA throughput time",
             "delta": {
               "dir": "down",
