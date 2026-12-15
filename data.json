@@ -107,7 +107,7 @@
                 "kpi": "DLR maturity",
                 "target": ">80%",
                 "ytd": "65%",
-                "status": "behind",
+                "status": "ok",
                 "statusPct": 82
               },
               {
@@ -134,7 +134,7 @@
                 "kpi": "BPS qualification rate (%)",
                 "target": "98%",
                 "ytd": "97%",
-                "status": "watch",
+                "status": "ok",
                 "statusPct": 99
               },
               {
@@ -184,11 +184,11 @@
                   ],
                   [
                     "Scrum: 12, SW: 24",
-                    true
+                    false
                   ],
                   [
                     "Scrum: 16, SW: 32",
-                    true
+                    false
                   ]
                 ],
                 "kpi": "SCIP project completion rate",
@@ -247,7 +247,7 @@
                 ],
                 "kpi": "Ideas / associate",
                 "target": ">28",
-                "ytd": "26.6",
+                "ytd": "27.4",
                 "status": "watch",
                 "statusPct": 100
               }
@@ -290,9 +290,9 @@
                 ],
                 "kpi": "No. of line walks",
                 "target": "12",
-                "ytd": "11",
+                "ytd": "12",
                 "status": "ok",
-                "statusPct": 90
+                "statusPct": 100
               },
               {
                 "id": "vsp",
@@ -344,7 +344,7 @@
                 ],
                 "kpi": "TCT",
                 "target": "38.4 days",
-                "ytd": "39.5 days",
+                "ytd": "39.8 days",
                 "status": "watch",
                 "statusPct": 95
               }
@@ -378,7 +378,7 @@
                 "kpi": "CIPiiA participation (%)",
                 "target": "100%",
                 "ytd": "80%",
-                "status": "behind",
+                "status": "ok",
                 "statusPct": 80
               },
               {
@@ -404,9 +404,9 @@
                 ],
                 "kpi": "No. of internal health checks",
                 "target": "6",
-                "ytd": "5",
-                "status": "watch",
-                "statusPct": 90
+                "ytd": "6",
+                "status": "ok",
+                "statusPct": 100
               }
             ]
           }
@@ -449,7 +449,7 @@
                 "target": "85%",
                 "ytd": "83%",
                 "status": "watch",
-                "statusPct": 100
+                "statusPct": 83
               },
               {
                 "id": "platform",
@@ -534,9 +534,9 @@
                 ],
                 "kpi": "De-risking MAEs",
                 "target": "10",
-                "ytd": "3",
+                "ytd": "4",
                 "status": "behind",
-                "statusPct": 30
+                "statusPct": 40
               }
             ]
           }
@@ -992,7 +992,7 @@
           "steps": [
             [
               "Q1",
-              "11.16"
+              "11.29"
             ],
             [
               "Q2",
@@ -1007,7 +1007,7 @@
               "10.19"
             ]
           ],
-          "note": "11.16 → 10.19 days · −8.7%"
+          "note": "11.29 → 10.19 days · −9.7%"
         },
         "mark": "vsp"
       },

@@ -420,7 +420,7 @@ export class UI {
     const el = $('#factcheck'), F = this.data.factCheck, A0 = F.audit; if (!el || !A0) return;
     // tasks mode: the blocks come straight from the roadmap; each row is one roadmap element with its quarterly tasks
     const A = !['tasks', 'status'].includes(A0.mode) ? A0 : { ...A0, blocks: A0.order.map(gid => { const pl = this.data.roadmap.pillars.find(p => p.groups.some(g => g.id === gid)), g = pl.groups.find(x => x.id === gid);
-      return { name: g.name, color: pl.color, kpis: g.rows.map(r => { const t = r.q.filter(c => c[0]); const n = t.filter(c => c[1]).length; return { kpi: r.element, tasks: r.q, done: n, total: t.length, pct: r.statusPct ?? Math.round(n / t.length * 100), ok: (r.statusPct ?? Math.round(n / t.length * 100)) >= 100, target: `${n} of ${t.length}`, result: r.ytd }; }) }; }) };
+      return { name: g.name, color: pl.color, kpis: g.rows.map(r => { const t = r.q.filter(c => c[0]); const n = t.filter(c => c[1]).length; return { kpi: r.element, tasks: r.q, done: n, total: t.length, pct: r.statusPct ?? Math.round(n / t.length * 100), ok: r.status === 'ok' || (r.statusPct ?? Math.round(n / t.length * 100)) >= 100, target: `${n} of ${t.length}`, result: r.ytd }; }) }; }) };
     const tasksMode = ['tasks', 'status'].includes(A0.mode), statusMode = A0.mode === 'status';
     this.factCheck('show');
     const card = $('.fc-card', el), ev = $('.fc-evidence', el), stamp = $('.fc-stamp', el), say = $('.fc-say', el);
@@ -444,7 +444,7 @@ export class UI {
       A.blocks.forEach((b, bi) => {
         const blk = h('div', { class: 'au-block', 'data-b': bi, style: `--c:${b.color};order:${bi}` }, h('p', { class: 'au-h' }, h('span', {}, b.name), h('small', {}, statusMode ? 'Q1 · Q2 · Q3 · Q4 · status' : tasksMode ? 'Q1 · Q2 · Q3 · Q4 · done' : 'Target · 2026')));
         b.kpis.forEach(k => blk.append(tasksMode
-          ? h('div', { class: 'au-row tasks', 'data-n': idx++ }, h('span', { class: 'au-k' }, k.kpi), h('span', { class: 'au-q' }, k.tasks.map(([t, dn]) => h('i', { class: !t ? 'na' : dn ? 'y' : 'n', title: t }, !t ? '–' : dn ? '✓' : '✗'))), h('span', { class: 'au-r' + (statusMode ? (k.pct >= 100 ? ' full' : k.pct >= 75 ? ' part' : ' low') : '') }, statusMode ? `${k.pct}%` : `${k.done}/${k.total}`), h('i', { class: 'au-m' }, k.ok ? '✅' : k.pct >= 75 ? '⚠️' : '❌'))
+          ? h('div', { class: 'au-row tasks', 'data-n': idx++ }, h('span', { class: 'au-k' }, k.kpi), h('span', { class: 'au-q' }, k.tasks.map(([t, dn]) => h('i', { class: !t ? 'na' : dn ? 'y' : 'n', title: t }, !t ? '–' : dn ? '✓' : '✗'))), h('span', { class: 'au-r' + (statusMode ? (k.ok ? ' full' : k.pct >= 75 ? ' part' : ' low') : '') }, statusMode ? `${k.pct}%` : `${k.done}/${k.total}`), h('i', { class: 'au-m' }, k.ok ? '✅' : k.pct >= 75 ? '⚠️' : '❌'))
           : h('div', { class: 'au-row', 'data-n': idx++ }, h('span', { class: 'au-k' }, k.kpi), h('span', { class: 'au-t' }, k.target), h('span', { class: 'au-r' }, k.result), h('i', { class: 'au-m' }, k.ok ? '✅' : '❌'))));
         cols[side[bi]].append(blk);
       });
