@@ -81,7 +81,8 @@
                 "target": "1 / 5",
                 "ytd": "0 / 4",
                 "status": "behind",
-                "statusPct": 66
+                "statusPct": 66,
+                "fcLabel": "No. of BLDP experts · VSDiA coverage"
               },
               {
                 "id": "dlpc",
@@ -108,7 +109,8 @@
                 "target": ">80%",
                 "ytd": "65%",
                 "status": "ok",
-                "statusPct": 82
+                "statusPct": 82,
+                "fcLabel": "DLR maturity"
               },
               {
                 "id": "competency",
@@ -135,7 +137,8 @@
                 "target": "98%",
                 "ytd": "97%",
                 "status": "ok",
-                "statusPct": 99
+                "statusPct": 99,
+                "fcLabel": "BPS qualification rate (%)"
               },
               {
                 "id": "wats",
@@ -162,7 +165,8 @@
                 "target": "100% (A/P)",
                 "ytd": "107%",
                 "status": "ok",
-                "statusPct": 100
+                "statusPct": 100,
+                "fcLabel": "WaTS training penetration"
               }
             ]
           },
@@ -195,7 +199,8 @@
                 "target": ">90%",
                 "ytd": "79%",
                 "status": "behind",
-                "statusPct": 87
+                "statusPct": 43,
+                "fcLabel": "Agile projects (Scrum + SW)"
               },
               {
                 "id": "involvement",
@@ -221,8 +226,9 @@
                 "kpi": "Individual contribution",
                 "target": "100%",
                 "ytd": "98%",
-                "status": "watch",
-                "statusPct": 100
+                "status": "ok",
+                "statusPct": 100,
+                "fcLabel": "Individual contribution"
               },
               {
                 "id": "ideas",
@@ -248,8 +254,9 @@
                 "kpi": "Ideas / associate",
                 "target": ">28",
                 "ytd": "27.4",
-                "status": "watch",
-                "statusPct": 100
+                "status": "ok",
+                "statusPct": 100,
+                "fcLabel": "Ideas / associate"
               }
             ]
           }
@@ -292,7 +299,8 @@
                 "target": "12",
                 "ytd": "12",
                 "status": "ok",
-                "statusPct": 100
+                "statusPct": 100,
+                "fcLabel": "No. of line walks"
               },
               {
                 "id": "vsp",
@@ -317,9 +325,10 @@
                 ],
                 "kpi": "TPT VE / TPT NHA",
                 "target": "14.02 / 10.19 days",
-                "ytd": "14.1 / 10.79 days",
-                "status": "watch",
-                "statusPct": 100
+                "ytd": "14.1 / 10.19 days",
+                "status": "ok",
+                "statusPct": 100,
+                "fcLabel": "TPT VE · TPT NHA"
               },
               {
                 "id": "pull",
@@ -331,11 +340,11 @@
                   ],
                   [
                     "Pull maturity: >85%",
-                    false
+                    true
                   ],
                   [
                     "Pull maturity: >90%",
-                    false
+                    true
                   ],
                   [
                     "Pull maturity: >90%",
@@ -344,9 +353,10 @@
                 ],
                 "kpi": "TCT",
                 "target": "38.4 days",
-                "ytd": "39.8 days",
-                "status": "watch",
-                "statusPct": 95
+                "ytd": "39.5 days",
+                "status": "behind",
+                "statusPct": 60,
+                "fcLabel": "Pull maturity (%)"
               }
             ]
           },
@@ -372,14 +382,15 @@
                   ],
                   [
                     "VSDiA: 4, WEP: 32",
-                    true
+                    false
                   ]
                 ],
                 "kpi": "CIPiiA participation (%)",
                 "target": "100%",
                 "ytd": "80%",
                 "status": "ok",
-                "statusPct": 80
+                "statusPct": 80,
+                "fcLabel": "CIPiiA participation (%)"
               },
               {
                 "id": "health",
@@ -406,7 +417,8 @@
                 "target": "6",
                 "ytd": "6",
                 "status": "ok",
-                "statusPct": 100
+                "statusPct": 90,
+                "fcLabel": "No. of internal health checks"
               }
             ]
           }
@@ -442,14 +454,15 @@
                   ],
                   [
                     "Implementation of digital solution: plan vs actual",
-                    false
+                    true
                   ]
                 ],
                 "kpi": "Digital maturity",
                 "target": "85%",
                 "ytd": "83%",
-                "status": "watch",
-                "statusPct": 83
+                "status": "behind",
+                "statusPct": 38,
+                "fcLabel": "Digi lean (BPS + i4.0)"
               },
               {
                 "id": "platform",
@@ -476,7 +489,8 @@
                 "target": "4",
                 "ytd": "3",
                 "status": "watch",
-                "statusPct": 75
+                "statusPct": 75,
+                "fcLabel": "No. of platform projects"
               }
             ]
           },
@@ -498,7 +512,7 @@
                   ],
                   [
                     "MAEs with tech. loss < 3%: 85%",
-                    false
+                    true
                   ],
                   [
                     "MAEs with tech. loss < 3%: 90%",
@@ -508,8 +522,9 @@
                 "kpi": "MAEs with tech. loss < 3%",
                 "target": ">90% MAE",
                 "ytd": "69.0%",
-                "status": "behind",
-                "statusPct": 75
+                "status": "watch",
+                "statusPct": 75,
+                "fcLabel": "MAEs with tech. loss < 3%"
               },
               {
                 "id": "obsolescence",
@@ -536,7 +551,8 @@
                 "target": "10",
                 "ytd": "4",
                 "status": "behind",
-                "statusPct": 40
+                "statusPct": 60,
+                "fcLabel": "De-risking MAEs"
               }
             ]
           }
@@ -1895,8 +1911,8 @@
       }
     ],
     "audit": {
-      "claimPct": 86,
-      "claim": "BPS is claiming they have completed and achieved 86% of their tasks in 2026.",
+      "claimPct": 79,
+      "claim": "BPS is claiming they have completed and achieved 79% of their tasks in 2026.",
       "source": "BPS department, PD Workshop 2026",
       "check": "Let's check it against the BPS GO!+ Roadmap 2026, row by row.",
       "blocks": [

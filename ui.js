@@ -415,12 +415,12 @@ export class UI {
       say.textContent = C.anchor || ''; pop(say);
     }
   }
-  // the 86% audit: 'claim' | 'start' (roadmap check opens) | 'kpi' n (reveal KPI n) | 'result' | 'verdict'
+  // the roadmap audit: 'claim' | 'start' (roadmap check opens) | 'kpi' n (reveal KPI n) | 'result' | 'verdict'
   fcAudit(action, n) {
     const el = $('#factcheck'), F = this.data.factCheck, A0 = F.audit; if (!el || !A0) return;
     // tasks mode: the blocks come straight from the roadmap; each row is one roadmap element with its quarterly tasks
     const A = !['tasks', 'status'].includes(A0.mode) ? A0 : { ...A0, blocks: A0.order.map(gid => { const pl = this.data.roadmap.pillars.find(p => p.groups.some(g => g.id === gid)), g = pl.groups.find(x => x.id === gid);
-      return { name: g.name, color: pl.color, kpis: g.rows.map(r => { const t = r.q.filter(c => c[0]); const n = t.filter(c => c[1]).length; return { kpi: r.element, tasks: r.q, done: n, total: t.length, pct: r.statusPct ?? Math.round(n / t.length * 100), ok: r.status === 'ok' || (r.statusPct ?? Math.round(n / t.length * 100)) >= 100, target: `${n} of ${t.length}`, result: r.ytd }; }) }; }) };
+      return { name: g.name, color: pl.color, kpis: g.rows.map(r => { const t = r.q.filter(c => c[0]); const n = t.filter(c => c[1]).length; return { kpi: r.fcLabel || r.element, tasks: r.q, done: n, total: t.length, pct: r.statusPct ?? Math.round(n / t.length * 100), ok: r.status === 'ok' || (r.statusPct ?? Math.round(n / t.length * 100)) >= 100, target: `${n} of ${t.length}`, result: r.ytd }; }) }; }) };
     const tasksMode = ['tasks', 'status'].includes(A0.mode), statusMode = A0.mode === 'status';
     this.factCheck('show');
     const card = $('.fc-card', el), ev = $('.fc-evidence', el), stamp = $('.fc-stamp', el), say = $('.fc-say', el);

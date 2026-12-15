@@ -709,7 +709,7 @@ export class Director {
     an.lookAt(cam);
     ui.factCheck('open'); an.gesture('wave', 2.4);
     await this.waitStep(ctx);
-    ui.fcAudit('claim'); an.gesture('present', 2.6);                          // the claim: 86%
+    ui.fcAudit('claim'); an.gesture('present', 2.6);                          // the claim
     await this.waitStep(ctx);
     ui.fcAudit('start'); an.lookAt(panel); an.gesture('point', 2.4, { target: panel }); // the roadmap check opens
     await this.waitStep(ctx);
