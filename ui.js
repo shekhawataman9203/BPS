@@ -226,8 +226,59 @@ export class UI {
   // full-screen black card with a single line, e.g. "How 2027 looks like"; null hides it
   yearCard(text) {
     const el = $('#yearcard'); if (!el) return;
-    if (!text) { el.classList.remove('on'); this.cancel('year'); return; }
+    if (!text) { el.classList.remove('on'); this.cancel('year'); this.galaxy(false); return; }
     $('h2', el).textContent = text; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    if (/2027/.test(text)) this.galaxy(true, el);
+  }
+  // animated galaxy behind the 'How 2027 looks like' card: a rotating spiral, star field, warp streaks, nebula glow
+  galaxy(on, host) {
+    const G = this._gx;
+    if (!on) { if (G) { G.run = false; G.cv.classList.remove('on'); } return; }
+    if (!G) {
+      const cv = h('canvas', { class: 'yc-galaxy', 'aria-hidden': 'true' }); host.prepend(cv);
+      const N = 9000, stars = [], R = Math.random;
+      for (let i = 0; i < N; i++) { // spiral arms
+        const arm = i % 4, d = Math.pow(R(), 0.6), a = arm * Math.PI / 2 + d * 5.2 + (R() - .5) * (0.55 - d * 0.3);
+        stars.push({ d, a, z: (R() - .5) * 0.08 * (1 - d), s: R() * 2.2 + 0.8, c: d < 0.18 ? [255, 236, 200] : R() < 0.5 ? [140, 200, 255] : R() < 0.6 ? [190, 150, 255] : [255, 255, 255], tw: R() * 6.28 });
+      }
+      const field = Array.from({ length: 900 }, () => ({ x: R(), y: R(), s: R() * 1.3 + .2, tw: R() * 6.28 }));
+      const warp = Array.from({ length: 140 }, () => ({ a: R() * 6.28, r: R(), v: .15 + R() * .5 }));
+      this._gx = { cv, ctx: cv.getContext('2d'), stars, field, warp, t: 0, run: false };
+    }
+    const g = this._gx; g.cv.classList.add('on'); if (g.run) return; g.run = true;
+    let last = performance.now();
+    const frame = now => {
+      if (!g.run) return; requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; g.t += dt;
+      const cv = g.cv, dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth * dpr, H = innerHeight * dpr;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      const c = g.ctx, t = g.t, cx = W / 2, cy = H / 2, sc = Math.max(W, H) * 0.62;
+      c.globalCompositeOperation = 'source-over'; c.fillStyle = '#02030a'; c.fillRect(0, 0, W, H);
+      // nebula clouds
+      c.globalCompositeOperation = 'lighter';
+      [[0.28, 0.32, '80,40,180', 0.55], [0.74, 0.62, '20,120,220', 0.5], [0.5, 0.5, '230,60,140', 0.22], [0.62, 0.25, '40,200,230', 0.25]].forEach(([x, y, col, r], k) => {
+        const px = W * (x + 0.03 * Math.sin(t * 0.07 + k)), py = H * (y + 0.03 * Math.cos(t * 0.05 + k)), rr = Math.max(W, H) * r;
+        const gr = c.createRadialGradient(px, py, 0, px, py, rr); gr.addColorStop(0, `rgba(${col},0.22)`); gr.addColorStop(1, `rgba(${col},0)`); c.fillStyle = gr; c.fillRect(0, 0, W, H); });
+      // background stars, twinkling
+      g.field.forEach(s => { const a = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.3 + s.tw)); c.fillStyle = `rgba(255,255,255,${a * 0.8})`; c.fillRect(s.x * W, s.y * H, s.s * dpr, s.s * dpr); });
+      // warp streaks flying outward
+      g.warp.forEach(w => { w.r += w.v * dt * 0.35; if (w.r > 1.2) { w.r = 0.02; w.a = Math.random() * 6.28; } const r0 = w.r * sc * 1.4, r1 = r0 + 30 * dpr * w.r * 3;
+        c.strokeStyle = `rgba(150,220,255,${Math.min(1, w.r * 1.4) * 0.5})`; c.lineWidth = 1.2 * dpr; c.beginPath(); c.moveTo(cx + Math.cos(w.a) * r0, cy + Math.sin(w.a) * r0); c.lineTo(cx + Math.cos(w.a) * r1, cy + Math.sin(w.a) * r1); c.stroke(); });
+      // the spiral galaxy, tilted, slowly rotating
+      const rot = t * 0.06, tilt = 0.42;
+      g.stars.forEach(s => { const a = s.a + rot * (1.2 - s.d * 0.6), r = s.d * sc, x = cx + Math.cos(a) * r, y = cy + (Math.sin(a) * r) * tilt + s.z * sc;
+        const tw = 0.7 + 0.3 * Math.sin(t * 2 + s.tw), al = Math.min(1, (1.25 - s.d * 0.75) * tw); c.fillStyle = `rgba(${s.c[0]},${s.c[1]},${s.c[2]},${al})`; const z = s.s * dpr; c.fillRect(x, y, z, z); });
+      // soft dust glow along the arms
+      for (let k = 0; k < 4; k++) for (let q = 0.12; q < 0.95; q += 0.06) { const a = k * Math.PI / 2 + q * 5.2 + rot * (1.2 - q * 0.6), r = q * sc, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * tilt, rr = sc * (0.05 + 0.05 * q);
+        const gr = c.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, `rgba(${k % 2 ? '120,170,255' : '190,130,255'},${0.10 * (1 - q * 0.6)})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+      // bright core
+      const core = c.createRadialGradient(cx, cy, 0, cx, cy, sc * 0.22); core.addColorStop(0, 'rgba(255,240,210,0.85)'); core.addColorStop(0.25, 'rgba(255,200,150,0.35)'); core.addColorStop(1, 'rgba(120,80,255,0)');
+      c.save(); c.translate(cx, cy); c.scale(1, tilt * 1.4); c.translate(-cx, -cy); c.fillStyle = core; c.fillRect(cx - sc * 0.25, cy - sc * 0.25, sc * 0.5, sc * 0.5); c.restore();
+      // a soft vignette so the title reads clearly
+      c.globalCompositeOperation = 'source-over';
+      const v = c.createRadialGradient(cx, cy, Math.min(W, H) * 0.25, cx, cy, Math.max(W, H) * 0.75); v.addColorStop(0, 'rgba(0,0,0,0.15)'); v.addColorStop(1, 'rgba(0,0,0,0.7)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+    };
+    requestAnimationFrame(frame);
   }
   // ------------------------------------------------------------ Glimpses: photos zoom in full screen, then settle into their place on the slide
   glimpses(action, a, b) {
