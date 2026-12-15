@@ -2388,14 +2388,14 @@
         "rows": [
           {
             "el": "Leadership commitment",
-            "name": "DLPC cadence adherence",
+            "name": "DLPC cadence adherence by DH/RH",
             "q": [
               "Rollout of DLPC for standardized work, levelling",
               ">80% adherence",
               ">85% adherence",
               ">90% adherence"
             ],
-            "kpi": "LPC adherence rate",
+            "kpi": "LPC adherence rate (%) DH/RH",
             "target": ">90%",
             "ytd": "",
             "new": false
@@ -2404,13 +2404,13 @@
             "el": "Leadership commitment",
             "name": "No. of coaches & lean multipliers",
             "q": [
-              "Silver Star Agile Masters 05",
+              "Silver Star Agile Masters 08",
               "BPS Assessors 02",
               "Speed week coaches 03",
               "BLDP 01"
             ],
-            "kpi": "No. of coaches (BLDP 1 · Speed week 3 · Silver Star AM 5 · Assessor 2 · VSDiA training 1)",
-            "target": "12",
+            "kpi": "No. of coaches (BLDP 1 · Speed week 3 · Silver Star AM 8 · Assessor 2 · VSDiA training 1)",
+            "target": "15",
             "ytd": "",
             "new": true
           },
@@ -2491,7 +2491,7 @@
               "1:1 flow >62%"
             ],
             "kpi": "TPT VE · TPT NHA",
-            "target": "12 d · 8.8 d",
+            "target": "12 d · 8.5 d",
             "ytd": "",
             "new": false
           },
@@ -2527,10 +2527,10 @@
             "el": "Waste-free, stable flow",
             "name": "TPM maturity ≥ Level 3",
             "q": [
-              "MAEs at S4: 09/45",
-              "12/45",
-              "12/45",
-              "12/45"
+              "MAEs at S4: 12/45",
+              "24/45",
+              "36/45",
+              "45/45"
             ],
             "kpi": "No. of MAEs at S4",
             "target": "45",
@@ -2555,10 +2555,10 @@
             "el": "CIP in indirect areas",
             "name": "Indirect area coverage under VSDiA",
             "q": [
-              "No. of VSDiA: 2",
-              "4",
-              "6",
-              "7"
+              "VSDiA 2/7: HRL-01, QMM-01",
+              "4/7: CTG-01, TEF-01",
+              "6/7: LOG-01, HSE-01",
+              "7/7: PUQ-01"
             ],
             "kpi": "No. of VSDiA (HRL, TEF, LOG, QMM, PUQ, CTG)",
             "target": "7",
@@ -2636,10 +2636,10 @@
             "el": "Investment efficiency",
             "name": "Standard, smart & scalable automation",
             "q": [
-              "Kick-off",
-              "",
-              "",
-              ""
+              "Cobot implementation in Supfina, HT",
+              "AOI",
+              "Cobot implementation in cam plate, Lindermeir",
+              "Agentic AI based automated solution"
             ],
             "kpi": "Digital maturity",
             "target": "85%",
