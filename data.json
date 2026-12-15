@@ -109,7 +109,7 @@
                 "target": ">80%",
                 "ytd": "65%",
                 "status": "ok",
-                "statusPct": 82,
+                "statusPct": 65,
                 "fcLabel": "DLR maturity"
               },
               {
@@ -137,7 +137,7 @@
                 "target": "98%",
                 "ytd": "97%",
                 "status": "ok",
-                "statusPct": 99,
+                "statusPct": 97,
                 "fcLabel": "BPS qualification rate (%)"
               },
               {
@@ -458,9 +458,9 @@
                   ]
                 ],
                 "kpi": "Digital maturity",
-                "target": "85%",
+                "target": "30%",
                 "ytd": "83%",
-                "status": "behind",
+                "status": "ok",
                 "statusPct": 38,
                 "fcLabel": "Digi lean (BPS + i4.0)"
               },
@@ -531,8 +531,8 @@
                 "element": "Obsolescence management of MAE",
                 "q": [
                   [
-                    "",
-                    false
+                    "De-risking plan",
+                    true
                   ],
                   [
                     "De-risking MAEs: 02",
@@ -551,7 +551,7 @@
                 "target": "10",
                 "ytd": "4",
                 "status": "behind",
-                "statusPct": 60,
+                "statusPct": 40,
                 "fcLabel": "De-risking MAEs"
               }
             ]
@@ -1911,8 +1911,8 @@
       }
     ],
     "audit": {
-      "claimPct": 79,
-      "claim": "BPS is claiming they have completed and achieved 79% of their tasks in 2026.",
+      "claimPct": 76,
+      "claim": "BPS is claiming they have completed and achieved 76% of their tasks in 2026.",
       "source": "BPS department, PD Workshop 2026",
       "check": "Let's check it against the BPS GO!+ Roadmap 2026, row by row.",
       "blocks": [
