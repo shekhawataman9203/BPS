@@ -210,7 +210,7 @@ class KpiWall {
   t26() { const s = this.h26.stage, b = x => (s >= x ? 1 : 0); return { roof: b(1), band: b(2), pil: [0, 1, 2, 3].map(() => b(3)), con: [0, 1, 2, 3].map(i => b(4 + i)), boost: b(8), stmt: b(9) }; }
   update(dt) {
     let dirty = false;
-    if (this.mode === 'gl26') { this.glT = (this.glT || 0) + dt; this.glAcc = (this.glAcc || 0) + dt; if (this.glT < 9 && this.glAcc > 1 / 30) { this.glAcc = 0; dirty = true; } } else this.glT = 0;
+    if (this.mode === 'gl26') { this.glT = (this.glT || 0) + dt; this.glAcc = (this.glAcc || 0) + dt; if (this.glAcc > 1 / 30) { this.glAcc = 0; dirty = true; } } else this.glT = 0;
     if (this.mode === 'flash') { this.flashT = (this.flashT || 0) + dt; this.flashAcc = (this.flashAcc || 0) + dt; if (this.flashAcc > 1 / 30) { this.flashAcc = 0; dirty = true; } }
     if (this.mode === 'align' && this.alignK < 1) { this.alignK = Math.min(1, this.alignK + dt / 6.5); dirty = true; }
     if (this.mode === 'house') {
@@ -296,6 +296,7 @@ class KpiWall {
       // Glimpses 2026 cover on the big screen
       const G = d.glimpses || {}, a = ease.out(clamp(p * 1.4, 0, 1));
       const g = ctx.createLinearGradient(0, HH, 0, H); g.addColorStop(0, '#0d1420'); g.addColorStop(1, '#1b2a40'); ctx.fillStyle = g; ctx.fillRect(0, HH, W, H - HH);
+      drawGlimpseBg(ctx, W, H, HH, this.glT || 0);
       ctx.globalAlpha = a; ctx.textAlign = 'center';
       ctx.font = `200px ${FONT}`; ctx.fillText((G.icons || []).join('   '), W / 2, HH + 420);
       ctx.fillStyle = '#ffffff'; ctx.font = `900 330px ${FONT}`; ctx.fillText(G.title || 'Glimpses 2026', W / 2, HH + 860 - (1 - a) * 60);
@@ -909,6 +910,37 @@ function drawWalker(ctx, x, y, s, t) {
   ctx.fillStyle = '#f1c9a5'; ctx.beginPath(); ctx.arc(4, -166, 15, 0, 7); ctx.fill(); // head
   ctx.fillStyle = '#1a1a1a'; ctx.beginPath(); ctx.arc(1, -171, 15, Math.PI * 0.95, Math.PI * 2.05); ctx.fill(); // hair
   ctx.fillStyle = '#ffd200'; ctx.beginPath(); ctx.ellipse(3, -176, 18, 9, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(-15, -177, 38, 4); // safety helmet
+  ctx.restore();
+}
+
+// Glimpses cover background: photos of the year floating past in 3D, camera-flash sparkles, soft bokeh
+function drawGlimpseBg(ctx, W, H, HH, t) {
+  const pics = rewindPics(), cx = W / 2, cy = (HH + H) / 2;
+  ctx.save(); ctx.beginPath(); ctx.rect(0, HH, W, H - HH); ctx.clip();
+  // bokeh
+  for (let k = 0; k < 26; k++) { const x = ((k * 397 + t * (12 + k % 5 * 6)) % (W + 400)) - 200, y = HH + ((k * 233) % (H - HH)), r = 40 + (k * 53) % 90;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, k % 3 ? 'rgba(41,211,255,0.10)' : 'rgba(226,0,21,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+  // photo cards drifting towards the viewer along a slow spiral, tilted in 3D
+  const N = 14, items = [];
+  for (let i = 0; i < N; i++) items.push({ i, z: ((i / N) + t * 0.035) % 1 });
+  items.sort((a, b) => a.z - b.z);
+  items.forEach(({ i, z }) => {
+    const p = pics[i % Math.max(1, pics.length)]; if (!p || !p.complete || !p.naturalWidth) return;
+    const f = 0.25 + z * 1.4, ang = i * 2.39 + t * 0.06, rad = (0.32 + 0.12 * (i % 3)) * W * (0.4 + z * 0.9);
+    const x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad * 0.42, w = 420 * f, h = w * p.naturalHeight / p.naturalWidth;
+    const a = Math.min(1, z * 3) * Math.min(1, (1 - z) * 5) * 0.55;
+    ctx.save(); ctx.translate(x, y); ctx.transform(1, 0, Math.sin(ang) * 0.25, 1, 0, 0); ctx.rotate(Math.sin(t * 0.4 + i) * 0.08);
+    ctx.globalAlpha = a; ctx.fillStyle = '#ffffff'; ctx.fillRect(-w / 2 - 10 * f, -h / 2 - 10 * f, w + 20 * f, h + 34 * f); // polaroid frame
+    ctx.drawImage(p, -w / 2, -h / 2, w, h); ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+  // camera-flash sparkles
+  for (let k = 0; k < 6; k++) { const ph = (t * 0.5 + k * 0.37) % 1; if (ph > 0.25) continue; const x = ((k * 571) % W), y = HH + 80 + ((k * 313) % (H - HH - 160)), r = 120 * (1 - ph * 4) + 20, a = 1 - ph * 4;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,255,255,${0.7 * a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.strokeStyle = `rgba(255,255,255,${0.8 * a})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - r * 0.8, y); ctx.lineTo(x + r * 0.8, y); ctx.moveTo(x, y - r * 0.8); ctx.lineTo(x, y + r * 0.8); ctx.stroke(); }
+  // dark veil in the middle so the title stays crisp
+  const v = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * 0.45); v.addColorStop(0, 'rgba(13,20,32,0.82)'); v.addColorStop(0.7, 'rgba(13,20,32,0.45)'); v.addColorStop(1, 'rgba(13,20,32,0.1)');
+  ctx.fillStyle = v; ctx.fillRect(0, HH, W, H - HH);
   ctx.restore();
 }
 
