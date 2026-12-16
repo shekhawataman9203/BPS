@@ -141,7 +141,7 @@ Good morning, JaP. Many things are being said about BPS GO!+ in 2026. Today we c
 - **14** coaches & lean multipliers (from 1 in 2026)
 - SCIP project completion **> 90%** (10% up)
 - **30** ideas per associate (from 28)
-- Agile: **16 speed weeks + 8 scrum projects**
+- Agile: **16 speed weeks + 12 scrum projects**
 - DLPC maturity of BPS elements **> 90%** (from 70%)
 - **7** VSDiA projects (from 3)
 
