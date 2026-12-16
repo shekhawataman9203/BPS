@@ -1223,28 +1223,3 @@ body.factcheck #topbar { visibility: visible; }
 #yearcard > :not(.yc-galaxy) { position: relative; z-index: 1; }
 #yearcard h2 { text-shadow: 0 0 40px rgba(41,211,255,.45), 0 4px 30px rgba(0,0,0,.8); }
 #yearcard .yc-bar { box-shadow: 0 0 24px #29d3ff; }
-
-/* ---------- newsroom frame: the whole presentation as BPS Fact Check ---------- */
-#newsframe { position: fixed; inset: 0; z-index: 36; pointer-events: none; display: none; font-family: var(--font); color: #fff; }
-body.newsframe #newsframe { display: block; }
-.nf-bug { position: absolute; left: 22px; top: calc(var(--top-h) + 10px); display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; border-radius: 4px; background: linear-gradient(90deg, rgba(5,18,40,.92), rgba(5,18,40,.6)); box-shadow: 0 6px 20px rgba(0,0,0,.35); }
-.nf-title { font-weight: 800; font-stretch: 115%; font-size: clamp(14px, 1.25vw, 22px); letter-spacing: .02em; }
-.nf-seg { display: flex; align-items: center; gap: 8px; padding-left: 12px; border-left: 2px solid rgba(255,255,255,.25); color: #bfe3ff; font-size: clamp(11px, .95vw, 16px); font-weight: 600; }
-.nf-num { font-style: normal; font-weight: 800; color: #29d3ff; letter-spacing: .08em; font-size: .85em; }
-#newsframe.swap .nf-seg { animation: nfSwap .7s cubic-bezier(.2,.8,.2,1); }
-@keyframes nfSwap { from { clip-path: inset(0 100% 0 0); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
-.nf-ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 38px; display: flex; align-items: stretch; background: #0A2A4F; overflow: hidden; box-shadow: 0 -4px 16px rgba(0,0,0,.35); }
-.nf-ticker .fc-breaking { font-size: clamp(11px, .95vw, 16px); }
-.nf-track { animation-duration: 40s; font-size: clamp(12px, 1vw, 17px); }
-.nf-clock { flex: none; display: grid; place-items: center; padding: 0 16px; background: #061a33; color: #bfe3ff; font-weight: 700; font-size: 13px; letter-spacing: .06em; }
-/* make room for the ticker */
-body.newsframe #rail { bottom: 38px; }
-/* screens where the frame would cover content: keep the LIVE strip, drop the ticker */
-body[data-nf="thanks"] .nf-ticker, body[data-nf="goal"] .nf-ticker { display: none; }
-body[data-nf="thanks"] #rail, body[data-nf="goal"] #rail { bottom: 0; }
-/* full-display big screen and roadmap views start below the LIVE strip */
-body.newsframe #rm27 { padding-top: calc(var(--top-h) + 54px); padding-bottom: calc(var(--rail-h) + 30px); }
-body.newsframe #chsu { padding-top: calc(var(--top-h) + 56px); padding-bottom: calc(13vh + 30px); }
-body.newsframe #screenView { top: calc(var(--top-h) + 52px); bottom: 38px; }
-body.newsframe #rm27 { padding-bottom: 104px; }
-body[data-nf="thanks"] #newsframe { display: none; }
