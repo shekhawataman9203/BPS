@@ -210,6 +210,7 @@ class KpiWall {
   t26() { const s = this.h26.stage, b = x => (s >= x ? 1 : 0); return { roof: b(1), band: b(2), pil: [0, 1, 2, 3].map(() => b(3)), con: [0, 1, 2, 3].map(i => b(4 + i)), boost: b(8), stmt: b(9) }; }
   update(dt) {
     let dirty = false;
+    if (this.mode === 'gl26') { this.glT = (this.glT || 0) + dt; this.glAcc = (this.glAcc || 0) + dt; if (this.glT < 9 && this.glAcc > 1 / 30) { this.glAcc = 0; dirty = true; } } else this.glT = 0;
     if (this.mode === 'flash') { this.flashT = (this.flashT || 0) + dt; this.flashAcc = (this.flashAcc || 0) + dt; if (this.flashAcc > 1 / 30) { this.flashAcc = 0; dirty = true; } }
     if (this.mode === 'align' && this.alignK < 1) { this.alignK = Math.min(1, this.alignK + dt / 6.5); dirty = true; }
     if (this.mode === 'house') {
@@ -300,7 +301,11 @@ class KpiWall {
       ctx.fillStyle = '#ffffff'; ctx.font = `900 330px ${FONT}`; ctx.fillText(G.title || 'Glimpses 2026', W / 2, HH + 860 - (1 - a) * 60);
       ctx.fillStyle = CSS.red; ctx.fillRect(W / 2 - 260 * a, HH + 940, 520 * a, 20);
       ctx.fillStyle = '#c8d2de'; ctx.font = `600 82px ${FONT}`; ctx.fillText(G.subtitle || '', W / 2, HH + 1100);
-      ctx.fillStyle = '#29d3ff'; ctx.font = `800 70px ${FONT}`; ctx.fillText('Gemba walk  ·  follow us onto the shop floor  →', W / 2, H - 170);
+      // a person walks in from the left; the line reveals behind him as he goes
+      { const T = this.glT || 0, txt = 'Gemba walk  ·  follow us onto the shop floor  →'; ctx.font = `800 70px ${FONT}`;
+        const tw = ctx.measureText(txt).width, tx0 = W / 2 - tw / 2, y = H - 110, walkX = -150 + (T - 0.6) * 520, px = Math.min(walkX, tx0 + tw + 140);
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.max(0, px - 40), H); ctx.clip(); ctx.fillStyle = '#29d3ff'; ctx.fillText(txt, W / 2, y); ctx.restore();
+        drawWalker(ctx, px, y + 40, 1.7, walkX < tx0 + tw + 140 ? T : 0); }
       ctx.textAlign = 'left'; ctx.globalAlpha = 1; return;
     }
     if (this.mode === 'house' || this.mode === 'house27') { drawHouse(this, ctx, W, H, HH, p, L, hits, isHover, this.mode === 'house27' ? d.house2027 : d.house, this.mode === 'house27' ? 'house27' : 'house'); return; }
@@ -889,6 +894,22 @@ function drawRewind(w, ctx, W, H, t) {
   ctx.fillStyle = 'rgba(255,255,255,0.035)'; for (let y = 0; y < H; y += 40) ctx.fillRect(0, y, W, 3);
   const vg = ctx.createLinearGradient(0, H * 0.25, 0, H * 0.95); vg.addColorStop(0, 'rgba(6,10,20,0)'); vg.addColorStop(0.5, 'rgba(6,10,20,0.55)'); vg.addColorStop(1, 'rgba(6,10,20,0)');
   ctx.fillStyle = vg; ctx.fillRect(0, H * 0.25, W, H * 0.7);
+}
+
+// a walking man in a suit (side view), feet at (x, y); t drives the stride (0 = standing)
+function drawWalker(ctx, x, y, s, t) {
+  const ph = t * 7, sw = t ? Math.sin(ph) : 0, bob = t ? Math.abs(Math.cos(ph)) * 4 : 0;
+  ctx.save(); ctx.translate(x, y - bob * s); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const leg = (a, col) => { ctx.strokeStyle = col; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(0, -78); const kx = Math.sin(a) * 22, ky = -40, fx = Math.sin(a) * 40 - (a < 0 ? 0 : 0), fy = -2; ctx.lineTo(kx, ky); ctx.lineTo(fx, fy); ctx.stroke(); ctx.fillStyle = '#111'; ctx.fillRect(fx - 4, fy - 4, 22, 8); };
+  const arm = (a, col) => { ctx.strokeStyle = col; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(2, -142); ctx.lineTo(Math.sin(a) * 20, -112); ctx.lineTo(Math.sin(a) * 34 + 4, -84); ctx.stroke(); ctx.fillStyle = '#f1c9a5'; ctx.beginPath(); ctx.arc(Math.sin(a) * 34 + 4, -82, 5, 0, 7); ctx.fill(); };
+  leg(-sw * 0.55, '#2b3440'); arm(sw * 0.6, '#1c2b44');
+  ctx.fillStyle = '#22324d'; ctx.beginPath(); ctx.moveTo(-14, -150); ctx.lineTo(16, -150); ctx.lineTo(14, -76); ctx.lineTo(-12, -76); ctx.closePath(); ctx.fill(); // jacket
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(6, -150); ctx.lineTo(16, -150); ctx.lineTo(10, -128); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#E20015'; ctx.fillRect(11, -146, 4, 18); // shirt, tie
+  leg(sw * 0.55, '#344050'); arm(-sw * 0.6, '#26385a');
+  ctx.fillStyle = '#f1c9a5'; ctx.beginPath(); ctx.arc(4, -166, 15, 0, 7); ctx.fill(); // head
+  ctx.fillStyle = '#1a1a1a'; ctx.beginPath(); ctx.arc(1, -171, 15, Math.PI * 0.95, Math.PI * 2.05); ctx.fill(); // hair
+  ctx.fillStyle = '#ffd200'; ctx.beginPath(); ctx.ellipse(3, -176, 18, 9, 0, Math.PI, 0); ctx.fill(); ctx.fillRect(-15, -177, 38, 4); // safety helmet
+  ctx.restore();
 }
 
 function fitLine(ctx, text, maxW) { if (ctx.measureText(text).width <= maxW) return text; let t = text; while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1); return t + '…'; }
