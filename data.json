@@ -1100,6 +1100,38 @@
         "mark": "space"
       },
       {
+        "month": "WaTS Training",
+        "event": "WaTS Training · workmen trained on the shop floor",
+        "slideEvent": "WaTS Training 2026",
+        "part": 1,
+        "mark": "wats",
+        "images": [
+          {
+            "src": "wats-training.jpg",
+            "caption": "WaTS training in the BPS training room",
+            "slot": [
+              15,
+              18,
+              70,
+              64
+            ]
+          }
+        ],
+        "box": {
+          "title": "",
+          "slot": [
+            18,
+            84,
+            64,
+            9
+          ],
+          "style": "note",
+          "items": [
+            "Certification of **3 trainers** in 2026"
+          ]
+        }
+      },
+      {
         "month": "Digital DLR tool",
         "event": "From Active Cockpit to the Digital DLR tool",
         "slideEvent": "Digital DLR · from Active Cockpit to Digital DLR",

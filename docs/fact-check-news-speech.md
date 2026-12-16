@@ -98,6 +98,14 @@ This is LPC adherence by BPS element across ROIN plants.
 April 2026: the Space Workshop. The team, the group work, the outcome, all on this board.
 [NEXT through the photos]
 
+### Report 3b: WaTS Training (0:30)
+**FIELD REPORTER:**
+**Claim:** "We train our own people, with our own trainers."
+Here is WaTS training in our BPS training room.
+[NEXT] And the fact: **certification of 3 trainers in 2026**.
+**Verdict: VERIFIED.**
+[NEXT]
+
 ### Report 4: Digital DLR (0:30)
 **FIELD REPORTER:**
 Before: the Active Cockpit, static files.

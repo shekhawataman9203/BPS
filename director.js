@@ -52,6 +52,7 @@ export const CHAPTERS = [
   { id: 'gl_vsp', run: 'glMonth', month: 'vsp', title: 'VSP Maturity', loc: 'floor', dur: 30, stepped: true },
   { id: 'gl_dlpc', run: 'glMonth', month: 'dlpc', title: 'DLPC Maturity', loc: 'floor', dur: 30, stepped: true },
   { id: 'gl_space', run: 'glMonth', month: 'space', title: 'Space Workshop', loc: 'floor', dur: 30, stepped: true },
+  { id: 'gl_wats', run: 'glMonth', month: 'wats', title: 'WaTS Training', loc: 'floor', dur: 30, stepped: true },
   { id: 'gl_dlr', run: 'glMonth', month: 'dlr', title: 'Digital DLR', loc: 'floor', dur: 30, stepped: true },
   { id: 'gl_dsm', run: 'glMonth', month: 'dsm', title: 'Digital SM', loc: 'floor', dur: 30, stepped: true },
   { id: 'digitalsm', title: 'Digital SM Example', sub: 'Before and after at the supermarket', loc: 'floor', dur: 45, stepped: true },
