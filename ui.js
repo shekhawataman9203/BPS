@@ -236,7 +236,7 @@ export class UI {
     if (!on) { if (G) { G.run = false; G.cv.classList.remove('on'); } return; }
     if (!G) {
       const cv = h('canvas', { class: 'yc-galaxy', 'aria-hidden': 'true' }); host.prepend(cv);
-      const N = 12000, stars = [], R = Math.random;
+      const N = 8000, stars = [], R = Math.random;
       for (let i = 0; i < N; i++) { // spiral arms
         const arm = i % 4, d = Math.pow(R(), 0.6), a = arm * Math.PI / 2 + d * 5.2 + (R() - .5) * (0.55 - d * 0.3);
         stars.push({ d, a, z: (R() - .5) * 0.08 * (1 - d), s: R() * 2.2 + 0.8, c: d < 0.18 ? [255, 236, 200] : R() < 0.5 ? [140, 200, 255] : R() < 0.6 ? [190, 150, 255] : [255, 255, 255], tw: R() * 6.28 });

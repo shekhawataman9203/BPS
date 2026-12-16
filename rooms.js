@@ -180,7 +180,7 @@ class KpiWall {
   flushTex(force = false) {
     const now = performance.now();
     if (!this.texDirty || this.hiddenTex) return;
-    if (!force && now - this.lastUp < 40) return;
+    if (!force && now - this.lastUp < 66) return; // at most ~15 uploads a second of the 4K screen
     this.ct.tex.needsUpdate = true; this.texDirty = false; this.lastUp = now;
   }
   setAnisotropy(a) { this.ct.tex.anisotropy = a; this.ct.tex.needsUpdate = true; }

@@ -29,8 +29,8 @@ async function boot() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   // daylight sky behind the plant (vertical gradient)
@@ -88,7 +88,7 @@ async function boot() {
   composer.addPass(new OutputPass());
 
   // ---------- quality ----------
-  const Q = { high: { dpr: 2, shadow: 4096, bloom: true, shadows: true, ao: true }, medium: { dpr: 1.5, shadow: 2048, bloom: true, shadows: true, ao: false }, low: { dpr: 1, shadow: 512, bloom: false, shadows: false, ao: false } };
+  const Q = { high: { dpr: 1.5, shadow: 2048, bloom: true, shadows: true, ao: false }, medium: { dpr: 1.25, shadow: 1024, bloom: true, shadows: true, ao: false }, low: { dpr: 1, shadow: 512, bloom: false, shadows: false, ao: false } };
   // ?quality=low|medium|high in the URL forces a level (handy on weak laptops or projectors)
   const qParam = new URLSearchParams(location.search).get('quality');
   let quality = Q[qParam] ? qParam : isCoarse ? 'medium' : 'high';
@@ -96,10 +96,11 @@ async function boot() {
     const q = Q[quality];
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, q.dpr));
     gtao.enabled = q.ao;
+    const shadowsChanged = renderer.shadowMap.enabled !== q.shadows;
     renderer.shadowMap.enabled = q.shadows; sun.castShadow = q.shadows;
     if (sun.shadow.map && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.map.dispose(); sun.shadow.map = null; }
     sun.shadow.mapSize.set(q.shadow, q.shadow);
-    scene.traverse(o => { if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => m.needsUpdate = true); } });
+    if (shadowsChanged) scene.traverse(o => { if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => m.needsUpdate = true); } });
     resize();
   };
 
@@ -186,6 +187,9 @@ async function boot() {
     shift.x = damp(shift.x, tx, 4, dt); shift.y = damp(shift.y, ty, 4, dt);
     if (Math.abs(shift.x) > 0.5 || Math.abs(shift.y) > 0.5) camera.setViewOffset(W, H, shift.x, shift.y, W, H); else if (camera.view && camera.view.enabled) camera.clearViewOffset();
     // a full-screen card (Glimpses, 'How 2027 looks like') hides the scene: skip drawing it so the card animates smoothly
+    renderer.shadowMap.needsUpdate = (app.frames & 1) === 0;
+    // the city around the plant is only drawn when the camera is outside or above the hall
+    if (app.factory.city) { const cp = camera.position; app.factory.city.visible = cp.y > 11 || cp.z > 33 || cp.z < -25 || Math.abs(cp.x) > 33; }
     if (!hidden3d) { if (Q[quality].bloom) composer.render(); else renderer.render(scene, camera); }
     ui.updatePins(camera, W, H);
     ui.trackGlimpse(camera, W, H);
@@ -193,7 +197,7 @@ async function boot() {
     // adaptive quality after the visitor has entered
     if (document.body.classList.contains('entered') && !document.hidden) {
       fpsAcc += rawDt; fpsN++; fpsCheck += rawDt;
-      if (fpsCheck > 3) { const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; fpsCheck = 0; if (!hidden3d) { if (fps < 26 && quality !== 'low') { quality = quality === 'high' ? 'medium' : 'low'; applyQuality(); } else if (fps > 55 && quality === 'medium' && !qParam) { quality = 'high'; applyQuality(); } } }
+      if (fpsCheck > 3) { const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; fpsCheck = 0; if (!hidden3d && !qParam && fps < 40 && quality !== 'low' && (app.qSteps = (app.qSteps || 0) + 1) <= 2) { quality = quality === 'high' ? 'medium' : 'low'; applyQuality(); } }
     }
   }
   frame();

@@ -2,7 +2,7 @@
 ### Policy Deployment Workshop 2026 · Speech in news style (30 minutes)
 
 **Cast (news team):**
-- **ANCHOR**: Kamal Kishor, in the studio, leads the show
+- **ANCHOR**: Kamal Kishore, in the studio, leads the show
 - **FIELD REPORTER**: Anand Kumar, live on the shop floor (Gemba walk)
 - **ANALYST**: Aman Singh, the 2027 desk (goals, targets, strategy)
 
@@ -27,7 +27,7 @@ Stamps to say with energy: **"VERIFIED"** · **"PARTLY TRUE"** · **"GAP FOUND"*
 
 **ANCHOR:**
 Good morning, and welcome to **BPS Fact Check, live from JaP**.
-I'm Kamal Kishor. With me on the shop floor is Anand Kumar, and on the 2027 desk, Aman Singh.
+I'm Kamal Kishore. With me on the shop floor is Anand Kumar, and on the 2027 desk, Aman Singh.
 
 Here are today's headlines:
 - **2026:** BPS says the year went to plan. Today we check that claim, row by row.
@@ -312,7 +312,7 @@ In 2027, we take it again.
 [NEXT] **ANALYST:** Sustainable Growth: **that's our 2027 story.**
 
 **ALL THREE:** BPS, the strong base for JaP's success.
-**ANCHOR:** For BPS Fact Check, I'm Kamal Kishor.
+**ANCHOR:** For BPS Fact Check, I'm Kamal Kishore.
 **FIELD REPORTER:** Anand Kumar.
 **ANALYST:** Aman Singh.
 **ANCHOR:** Thank you.

@@ -779,8 +779,9 @@ export function buildFactory(scene, renderer, data = {}) {
     shadows(t, true, false);
   }
   // ---------- smart city around the plant (on the greenery) ----------
+  let cityRef = null;
   {
-    const city = new THREE.Group(); city.name = 'smart-city'; out.add(city);
+    const city = new THREE.Group(); city.name = 'smart-city'; out.add(city); cityRef = city;
     const rnd = (() => { let x = 1234567; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
     // window texture: glass facade with lit windows
     const winCT = new CanvasTex(256, 512, (ctx, w, h) => {
@@ -814,7 +815,7 @@ export function buildFactory(scene, renderer, data = {}) {
       if (k % 3 === 0) { const t2 = b.h * (0.35 + rnd() * 0.3); box(b.w * 0.6, t2, b.d * 0.6, glassM, 0, b.h + t2 / 2 + 0.5, 0, g); box(b.w * 0.62, 0.1, b.d * 0.62, ledM, 0, b.h + t2 + 0.4, 0, g); }
       else if (k % 3 === 1) { for (let i = 0; i < 3; i++) { const p = box(b.w * 0.8, 0.08, b.d * 0.22, solarM, 0, b.h + 0.8, (i - 1) * b.d * 0.28, g); p.rotation.x = -0.35; } } // solar roof
       else { const gr = new THREE.Mesh(new THREE.BoxGeometry(b.w * 0.85, 0.3, b.d * 0.85), mat(0x4f9a58, { rough: 0.9 })); gr.position.y = b.h + 0.65; g.add(gr); } // green roof
-      shadows(g, true, false);
+      g.updateMatrixWorld(true); g.traverse(o => { o.matrixAutoUpdate = false; o.castShadow = false; o.receiveShadow = false; }); // static, no shadows
     });
     // wind turbines on the far side
     const blades = [];
@@ -1132,7 +1133,7 @@ export function buildFactory(scene, renderer, data = {}) {
   });
 
   return {
-    root, hotspots, agvs, outside: out, sm: smRow, glBoards, t27Boards,
+    root, hotspots, agvs, outside: out, sm: smRow, glBoards, t27Boards, get city() { return cityRef; },
     setFuture(on) {
       futureOn = on; future.visible = on; glG.visible = !on; t27G.visible = on; t27Boards.forEach(b => b.setShown(0)); digitalTarget = on ? 1 : digitalTarget;
       doorWords = on ? { left: ['2027', 'How 2027 looks like'], right: ['FUTURE', 'BPS GO!+'], accent: '#29d3ff' } : { left: ['2026', 'Reflection'], right: ['FLASHBACK', 'BPS GO!+'], accent: CSS.red };
