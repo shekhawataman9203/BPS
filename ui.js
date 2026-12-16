@@ -353,10 +353,11 @@ export class UI {
       set('slide'); sec.classList.remove('focus');
       let w = slide.querySelector('.gl-bars');
       if (!w) {
-        const vals = B.data.map(x => x[1]), hi = Math.max(...vals), lo = Math.min(...vals) - (hi - Math.min(...vals)) * 0.6;
+        const vals = B.data.map(x => x[1]), hi = B.max ?? Math.max(...vals), lo = B.min ?? (Math.min(...vals) - (hi - Math.min(...vals)) * 0.6), axis = B.min != null;
         w = h('div', { class: 'gl-bars' }, h('p', { class: 'gb-title' }, '📊 ', B.title),
-          h('div', { class: 'gb-plot' }, B.data.map(([n, v], k) => h('div', { class: 'gb-col' + (n === B.home ? ' home' : ''), style: `--k:${k};--h:${(12 + 88 * (v - lo) / (hi - lo)).toFixed(1)}%` },
+          h('div', { class: 'gb-plot' }, B.data.map(([n, v], k) => h('div', { class: 'gb-col' + (n === B.home ? ' home' : ''), style: `--k:${k};--h:${(axis ? 100 * (v - lo) / (hi - lo) : 12 + 88 * (v - lo) / (hi - lo)).toFixed(1)}%` },
             h('div', { class: 'gb-bar' }, h('b', {}, String(v)), n === B.home ? h('span', { class: 'gb-win' }, '🏆 ', B.win) : null), h('em', {}, n)))));
+        if (axis) { const plot = w.querySelector('.gb-plot'), ax = h('div', { class: 'gb-axis', 'aria-hidden': 'true' }); for (let v = lo; v <= hi + 1e-9; v += 0.1) { const y = 100 * (v - lo) / (hi - lo); ax.append(h('i', { style: `bottom:${y}%` }, h('span', {}, v.toFixed(1)))); } plot.prepend(ax); w.classList.add('axis'); }
         place(w, B.slot); slide.append(w);
       }
       void w.offsetWidth; w.classList.add('on');

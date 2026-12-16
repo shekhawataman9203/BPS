@@ -168,7 +168,7 @@ async function boot() {
   function frame() {
     requestAnimationFrame(frame);
     app.frames = (app.frames || 0) + 1;
-    timer.update(); const rawDt = timer.getDelta(); const dt = Math.min(rawDt, 0.05) * (ui.paused ? 0 : app.timeScale); t += dt;
+    timer.update(); const rawDt = timer.getDelta(); const dt = Math.min(rawDt, 0.066) * (ui.paused ? 0 : app.timeScale); // keeps real-time motion down to 15 fps instead of slowing to a crawl t += dt;
     director.update(dt);
     if (controls.enabled) controls.update(); else rig.update(dt, t);
     // while a full-screen view covers the plant, the plant is neither animated nor drawn
