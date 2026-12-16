@@ -236,7 +236,7 @@ export class UI {
     if (!on) { if (G) { G.run = false; G.cv.classList.remove('on'); } return; }
     if (!G) {
       const cv = h('canvas', { class: 'yc-galaxy', 'aria-hidden': 'true' }); host.prepend(cv);
-      const N = 9000, stars = [], R = Math.random;
+      const N = 12000, stars = [], R = Math.random;
       for (let i = 0; i < N; i++) { // spiral arms
         const arm = i % 4, d = Math.pow(R(), 0.6), a = arm * Math.PI / 2 + d * 5.2 + (R() - .5) * (0.55 - d * 0.3);
         stars.push({ d, a, z: (R() - .5) * 0.08 * (1 - d), s: R() * 2.2 + 0.8, c: d < 0.18 ? [255, 236, 200] : R() < 0.5 ? [140, 200, 255] : R() < 0.6 ? [190, 150, 255] : [255, 255, 255], tw: R() * 6.28 });
@@ -250,7 +250,7 @@ export class UI {
     const frame = now => {
       if (!g.run) return; requestAnimationFrame(frame);
       const dt = Math.min(0.05, (now - last) / 1000); last = now; g.t += dt;
-      const cv = g.cv, dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth * dpr, H = innerHeight * dpr;
+      const cv = g.cv, dpr = Math.min(devicePixelRatio || 1, 1.5), W = innerWidth * dpr, H = innerHeight * dpr;
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       const c = g.ctx, t = g.t, cx = W / 2, cy = H / 2, sc = Math.max(W, H) * 0.62;
       c.globalCompositeOperation = 'source-over'; c.fillStyle = '#02030a'; c.fillRect(0, 0, W, H);
@@ -264,16 +264,23 @@ export class UI {
       // warp streaks flying outward
       g.warp.forEach(w => { w.r += w.v * dt * 0.35; if (w.r > 1.2) { w.r = 0.02; w.a = Math.random() * 6.28; } const r0 = w.r * sc * 1.4, r1 = r0 + 30 * dpr * w.r * 3;
         c.strokeStyle = `rgba(150,220,255,${Math.min(1, w.r * 1.4) * 0.5})`; c.lineWidth = 1.2 * dpr; c.beginPath(); c.moveTo(cx + Math.cos(w.a) * r0, cy + Math.sin(w.a) * r0); c.lineTo(cx + Math.cos(w.a) * r1, cy + Math.sin(w.a) * r1); c.stroke(); });
-      // the spiral galaxy, tilted, slowly rotating
-      const rot = t * 0.06, tilt = 0.42;
-      g.stars.forEach(s => { const a = s.a + rot * (1.2 - s.d * 0.6), r = s.d * sc, x = cx + Math.cos(a) * r, y = cy + (Math.sin(a) * r) * tilt + s.z * sc;
-        const tw = 0.7 + 0.3 * Math.sin(t * 2 + s.tw), al = Math.min(1, (1.25 - s.d * 0.75) * tw); c.fillStyle = `rgba(${s.c[0]},${s.c[1]},${s.c[2]},${al})`; const z = s.s * dpr; c.fillRect(x, y, z, z); });
-      // soft dust glow along the arms
-      for (let k = 0; k < 4; k++) for (let q = 0.12; q < 0.95; q += 0.06) { const a = k * Math.PI / 2 + q * 5.2 + rot * (1.2 - q * 0.6), r = q * sc, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * tilt, rr = sc * (0.05 + 0.05 * q);
-        const gr = c.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, `rgba(${k % 2 ? '120,170,255' : '190,130,255'},${0.10 * (1 - q * 0.6)})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
-      // bright core
-      const core = c.createRadialGradient(cx, cy, 0, cx, cy, sc * 0.22); core.addColorStop(0, 'rgba(255,240,210,0.85)'); core.addColorStop(0.25, 'rgba(255,200,150,0.35)'); core.addColorStop(1, 'rgba(120,80,255,0)');
-      c.save(); c.translate(cx, cy); c.scale(1, tilt * 1.4); c.translate(-cx, -cy); c.fillStyle = core; c.fillRect(cx - sc * 0.25, cy - sc * 0.25, sc * 0.5, sc * 0.5); c.restore();
+      const spr = g.spr ||= ['110,165,255', '185,120,255'].map(col => { const s = document.createElement('canvas'); s.width = s.height = 128; const x = s.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, `rgba(${col},0.14)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return s; });
+      // a big 3D spiral galaxy: real perspective, slowly spinning, the camera drifting in and tilting
+      const spin = t * 0.05, tl = 1.05 + 0.18 * Math.sin(t * 0.07), ct = Math.cos(tl), st = Math.sin(tl), D = 2.6 - Math.min(0.5, t * 0.03), big = Math.max(W, H) * 0.95;
+      const proj = (x, y, z) => { const yy = y * ct - z * st, zz = y * st + z * ct, f = D / (D + zz); return [cx + x * f * big, cy + yy * f * big, f]; };
+      // dust glow along the arms (drawn first, behind the stars)
+      for (let k = 0; k < 4; k++) for (let q = 0.1; q < 1; q += 0.05) { const a = k * Math.PI / 2 + q * 5.2 + spin * (1.2 - q * 0.6), [x, y, f] = proj(Math.cos(a) * q, 0, Math.sin(a) * q), rr = big * (0.04 + 0.05 * q) * f;
+        c.globalAlpha = 0.9 * (1 - q * 0.6); c.drawImage(spr[k % 2], x - rr, y - rr, rr * 2, rr * 2); } c.globalAlpha = 1;
+      // bright, flattened core
+      { const [x, y, f] = proj(0, 0, 0), rr = big * 0.2 * f; c.save(); c.translate(x, y); c.scale(1, 0.25 + 0.75 * Math.abs(ct)); const core = c.createRadialGradient(0, 0, 0, 0, 0, rr); core.addColorStop(0, 'rgba(255,245,220,0.95)'); core.addColorStop(0.2, 'rgba(255,205,150,0.55)'); core.addColorStop(0.55, 'rgba(170,110,255,0.18)'); core.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = core; c.fillRect(-rr, -rr, rr * 2, rr * 2); c.restore(); }
+      // the stars, projected in 3D (nearer stars bigger and brighter)
+      g.stars.forEach(s => { const a = s.a + spin * (1.2 - s.d * 0.6), [x, y, f] = proj(Math.cos(a) * s.d, s.z * 2.2, Math.sin(a) * s.d);
+        if (x < -10 || x > W + 10 || y < -10 || y > H + 10) return;
+        const tw = 0.7 + 0.3 * Math.sin(t * 2 + s.tw), al = Math.min(1, (1.3 - s.d * 0.7) * tw * f); c.fillStyle = `rgba(${s.c[0]},${s.c[1]},${s.c[2]},${al})`; const z = s.s * dpr * f * 1.1; c.fillRect(x, y, z, z); });
+      // a second, distant galaxy (top right)
+      { const ox = W * 0.83, oy = H * 0.2, R2 = Math.min(W, H) * 0.12; c.save(); c.translate(ox, oy); c.rotate(-0.5); c.scale(1, 0.38);
+        c.globalAlpha = 0.8; for (let k = 0; k < 2; k++) for (let q = 0.1; q < 1; q += 0.08) { const a = k * Math.PI + q * 4 + t * 0.08, x = Math.cos(a) * q * R2, y = Math.sin(a) * q * R2; c.drawImage(spr[0], x - R2 * 0.25, y - R2 * 0.25, R2 * 0.5, R2 * 0.5); } c.globalAlpha = 1;
+        const cg = c.createRadialGradient(0, 0, 0, 0, 0, R2 * 0.35); cg.addColorStop(0, 'rgba(255,240,220,0.8)'); cg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = cg; c.fillRect(-R2, -R2, R2 * 2, R2 * 2); c.restore(); }
       // a soft vignette so the title reads clearly
       c.globalCompositeOperation = 'source-over';
       const v = c.createRadialGradient(cx, cy, Math.min(W, H) * 0.25, cx, cy, Math.max(W, H) * 0.75); v.addColorStop(0, 'rgba(0,0,0,0.15)'); v.addColorStop(1, 'rgba(0,0,0,0.7)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
