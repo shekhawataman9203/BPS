@@ -210,6 +210,7 @@ class KpiWall {
   t26() { const s = this.h26.stage, b = x => (s >= x ? 1 : 0); return { roof: b(1), band: b(2), pil: [0, 1, 2, 3].map(() => b(3)), con: [0, 1, 2, 3].map(i => b(4 + i)), boost: b(8), stmt: b(9) }; }
   update(dt) {
     let dirty = false;
+    if (this.mode === 'flash') { this.flashT = (this.flashT || 0) + dt; this.flashAcc = (this.flashAcc || 0) + dt; if (this.flashAcc > 1 / 30) { this.flashAcc = 0; dirty = true; } }
     if (this.mode === 'align' && this.alignK < 1) { this.alignK = Math.min(1, this.alignK + dt / 6.5); dirty = true; }
     if (this.mode === 'house') {
       const v = this.h26.v, t = this.t26(), step = (a, b, r) => (a === b ? a : b > a ? Math.min(b, a + dt / r) : 0);
@@ -251,13 +252,12 @@ class KpiWall {
     const isHover = (type, id) => hv && hv.type === type && hv.id === id;
     if (this.mode === 'flash') {
       // title on the screen after the gate: 2026 FLASHBACK, like the doors
-      const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2d343e'); g.addColorStop(1, '#141920');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255,255,255,0.05)'; for (let y = 0; y < H; y += 40) ctx.fillRect(0, y, W, 3);
-      ctx.fillStyle = CSS.red; ctx.fillRect(W * 0.12, H * 0.62, W * 0.76, 16);
-      ctx.fillStyle = '#F4F6F8'; ctx.textAlign = 'center'; ctx.font = `800 520px ${FONT}`; ctx.fillText('2026', W / 2, H * 0.55);
-      ctx.font = `800 220px ${FONT}`; ctx.fillText('FLASHBACK', W / 2, H * 0.83);
-      ctx.fillStyle = '#C3C9D1'; ctx.font = `600 70px ${FONT}`; ctx.fillText('BPS GO!+ · Reflection', W / 2, H * 0.94);
+      drawRewind(this, ctx, W, H, this.flashT || 0);
+      ctx.fillStyle = CSS.red; ctx.shadowColor = CSS.red; ctx.shadowBlur = 30; ctx.fillRect(W * 0.12, H * 0.62, W * 0.76, 16); ctx.shadowBlur = 0;
+      ctx.textAlign = 'center'; ctx.shadowColor = 'rgba(41,211,255,0.8)'; ctx.shadowBlur = 50;
+      ctx.fillStyle = '#F4F6F8'; ctx.font = `800 520px ${FONT}`; ctx.fillText('2026', W / 2, H * 0.55);
+      ctx.font = `800 220px ${FONT}`; ctx.fillText('FLASHBACK', W / 2, H * 0.83); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#C3C9D1'; ctx.font = `600 70px ${FONT}`; ctx.fillText('BPS GO!+ · Reflection', W / 2, H * 0.915);
       if (this.logoImg && this.logoImg.complete && this.logoImg.naturalWidth) { const lh = 170, lw = this.logoImg.naturalWidth * lh / this.logoImg.naturalHeight; ctx.fillStyle = '#ffffff'; ctx.fillRect(W - lw - 140, 60, lw + 80, lh + 50); ctx.drawImage(this.logoImg, W - lw - 100, 85, lw, lh); }
       ctx.textAlign = 'left'; return;
     }
@@ -825,6 +825,70 @@ function drawTarget27(w, ctx, W, H, HH) {
     ctx.restore();
   });
   ctx.globalAlpha = 1;
+}
+
+// ---------- 2026 FLASHBACK: rewind animation (time tunnel flying back through the months, photos of the year, a clock spinning backwards) ----------
+const REW_MONTHS = ['DEC', 'NOV', 'OCT', 'SEP', 'AUG', 'JUL', 'JUN', 'MAY', 'APR', 'MAR', 'FEB', 'JAN'];
+let REW_PICS = null;
+function rewindPics() {
+  if (REW_PICS) return REW_PICS; REW_PICS = [];
+  try { const G = JSON.parse(document.getElementById('glimpse-images')?.textContent || '{}');
+    ['space-team.jpg', 'award-banner.jpg', 'dlr-digital.jpg', 'twin-fgstore.jpg', 've-cocreate-1.jpg', 'digital-sm.jpg', 'award-nha.jpg', 'space-groupwork.jpg', 've-cocreate-2.jpg', 'twin-wh.jpg']
+      .forEach(k => { if (G[k]) { const im = new Image(); im.src = G[k]; REW_PICS.push(im); } }); } catch (e) { /* no photos */ }
+  return REW_PICS;
+}
+function drawRewind(w, ctx, W, H, t) {
+  const cx = W / 2, cy = H * 0.5;
+  // deep background: blue with a warm sepia glow in the centre (the past)
+  const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * 0.7); bg.addColorStop(0, '#3a2c1c'); bg.addColorStop(0.35, '#16233a'); bg.addColorStop(1, '#060a14');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  // time tunnel: rings coming towards us, each one a month, running backwards DEC → JAN
+  const N = 12, speed = 0.55;
+  const items = [];
+  for (let i = 0; i < N; i++) { const z = ((i / N + t * speed / N * 1.0) % 1); items.push({ i, z }); }
+  items.sort((a, b) => a.z - b.z);
+  const pics = rewindPics();
+  items.forEach(({ i, z }) => {
+    const depth = 1 - z, sc = 0.06 / Math.max(0.04, depth * depth), a = Math.min(1, z * 2.2) * Math.min(1, (1 - z) * 6);
+    const rw = W * 0.42 * sc, rh = H * 0.42 * sc, rot = (1 - z) * 0.6 + i * 0.25;
+    if (rw > W * 3) return;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot * 0.15); ctx.globalAlpha = a * 0.9;
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(226,0,21,0.85)' : 'rgba(41,211,255,0.75)'; ctx.lineWidth = Math.max(2, 10 * sc);
+    ctx.strokeRect(-rw, -rh, rw * 2, rh * 2);
+    // month label on the ring
+    const mi = (Math.floor(t * speed) + i) % 12, m = REW_MONTHS[(12 - mi % 12) % 12];
+    ctx.fillStyle = '#ffffff'; ctx.font = `800 ${Math.max(10, 120 * sc)}px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText(m + ' 2026', -rw + 24 * sc, -rh - 18 * sc);
+    // a photo of the year on every second ring, flying past
+    const p = pics[i % Math.max(1, pics.length)];
+    if (p && p.complete && p.naturalWidth && i % 2 === 0) {
+      const pw = rw * 0.55, ph = pw * p.naturalHeight / p.naturalWidth, px = (i % 4 === 0 ? -1 : 1) * rw * 0.62 - pw / 2, py = -ph / 2 + ((i * 37) % 5 - 2) * rh * 0.12;
+      ctx.globalAlpha = a * 0.75; ctx.filter = 'sepia(0.55) contrast(1.05)'; ctx.drawImage(p, px, py, pw, ph); ctx.filter = 'none';
+      ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(2, 8 * sc); ctx.strokeRect(px, py, pw, ph);
+    }
+    ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+  // speed streaks
+  ctx.strokeStyle = 'rgba(160,220,255,0.35)'; ctx.lineWidth = 3;
+  for (let k = 0; k < 60; k++) { const an = k * 2.399, r0 = ((k * 0.137 + t * 0.6) % 1), r1 = r0 + 0.08; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * W * 0.6 * r0 * r0, cy + Math.sin(an) * H * 0.6 * r0 * r0); ctx.lineTo(cx + Math.cos(an) * W * 0.6 * r1 * r1, cy + Math.sin(an) * H * 0.6 * r1 * r1); ctx.stroke(); }
+  // film strips scrolling backwards along top and bottom
+  for (const y of [40, H - 100]) {
+    ctx.fillStyle = 'rgba(10,10,12,0.85)'; ctx.fillRect(0, y, W, 110);
+    const off = (t * 260) % 180;
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'; for (let x = -180 + off; x < W; x += 180) { ctx.fillRect(x + 20, y + 10, 40, 22); ctx.fillRect(x + 20, y + 78, 40, 22); ctx.fillRect(x + 100, y + 10, 40, 22); ctx.fillRect(x + 100, y + 78, 40, 22); }
+  }
+  // clock spinning backwards (top left)
+  const kx = 330, ky = 420, kr = 170;
+  ctx.save(); ctx.globalAlpha = 0.9; ctx.strokeStyle = '#F4F6F8'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(kx, ky, kr, 0, Math.PI * 2); ctx.stroke();
+  for (let k = 0; k < 12; k++) { const an = k / 12 * Math.PI * 2; ctx.beginPath(); ctx.moveTo(kx + Math.cos(an) * kr * 0.82, ky + Math.sin(an) * kr * 0.82); ctx.lineTo(kx + Math.cos(an) * kr * 0.95, ky + Math.sin(an) * kr * 0.95); ctx.stroke(); }
+  const mh = -t * 6, hh = -t * 0.5;
+  ctx.strokeStyle = CSS.red; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + Math.sin(mh) * kr * 0.78, ky - Math.cos(mh) * kr * 0.78); ctx.stroke();
+  ctx.strokeStyle = '#F4F6F8'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + Math.sin(hh) * kr * 0.5, ky - Math.cos(hh) * kr * 0.5); ctx.stroke();
+  ctx.fillStyle = '#F4F6F8'; ctx.font = `800 54px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('◀◀ REWIND', kx, ky + kr + 80); ctx.restore();
+  // subtle scanlines and a dark centre band so the title reads clearly
+  ctx.fillStyle = 'rgba(255,255,255,0.035)'; for (let y = 0; y < H; y += 40) ctx.fillRect(0, y, W, 3);
+  const vg = ctx.createLinearGradient(0, H * 0.25, 0, H * 0.95); vg.addColorStop(0, 'rgba(6,10,20,0)'); vg.addColorStop(0.5, 'rgba(6,10,20,0.55)'); vg.addColorStop(1, 'rgba(6,10,20,0)');
+  ctx.fillStyle = vg; ctx.fillRect(0, H * 0.25, W, H * 0.7);
 }
 
 function fitLine(ctx, text, maxW) { if (ctx.measureText(text).width <= maxW) return text; let t = text; while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1); return t + '…'; }
