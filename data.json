@@ -2446,15 +2446,15 @@
             "el": "Everybody's CIP",
             "name": "Fast problem solvers thru agile (SW + Scrum)",
             "q": [
-              "Scrum 02 · SW 04",
-              "Scrum 04 · SW 08",
-              "Scrum 06 · SW 12",
-              "Scrum 08 · SW 16"
+              "Scrum 03 · SW 04",
+              "Scrum 06 · SW 08",
+              "Scrum 10 · SW 12",
+              "Scrum 12 · SW 16"
             ],
             "kpi": "SCIP completion rate",
             "target": ">90%",
             "ytd": "80%",
-            "new": false
+            "new": true
           },
           {
             "el": "Everybody's CIP",
@@ -2485,10 +2485,10 @@
             "el": "Waste-free, stable flow",
             "name": "TPT reduction > 10%",
             "q": [
-              "Flow project (01/VS): lot size reduction, 1:1 flow >55%",
-              "1:1 flow >58%",
-              "1:1 flow >60%",
-              "1:1 flow >62%"
+              "Flow project (01/VS): lot size reduction >60%, 1:1 flow >55%",
+              "Lot size >65% · 1:1 flow >58%",
+              "Lot size >70% · 1:1 flow >60%",
+              "Lot size >75% · 1:1 flow >62%"
             ],
             "kpi": "TPT VE · TPT NHA",
             "target": "12 d · 8.5 d",
@@ -2597,7 +2597,7 @@
               "Roll-out: idea scheme modernisation",
               "Phase 2: Digital SM & Digital JIS · MTO order dashboard ↔ Digital Twin",
               "Smart Logistics Park: digital W/H, dock yard management, vehicle scheduling",
-              ""
+              "Automated balanced workstations: M/TMP1 solution"
             ],
             "kpi": "No. of platform projects",
             "target": "04",
@@ -2636,13 +2636,13 @@
             "el": "Investment efficiency",
             "name": "Standard, smart & scalable automation",
             "q": [
-              "Cobot implementation in Supfina, HT",
-              "AOI",
-              "Cobot implementation in cam plate, Lindermeir",
-              "Agentic AI based automated solution"
+              "Cobot implementation (e.g. Lindermeir)",
+              "AOI & AI vision",
+              "Cobot & robot implementation (e.g. NHA HS)",
+              "Agentic AI based automated solution (focus on indirect areas)"
             ],
-            "kpi": "Digital maturity",
-            "target": "85%",
+            "kpi": "Digital maturity (with new questionnaire)",
+            "target": "80%",
             "ytd": "",
             "new": true
           }
