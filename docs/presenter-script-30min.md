@@ -95,7 +95,7 @@ February 2026: the Mobility BPS Award. Two categories: BPS GO!+ Value Stream and
 
 ### 14 · BPS Maturity Score 2026 (1:00 · total 13:00)
 Where do we stand? The BPS assessment across ROIN plants.
-[NEXT] JaP **2.42**, ahead of NhP1 2.34, BidP 2.32, NaP 2.31.
+[NEXT] JaP **2.42**, ahead of NhP1 2.34, NaP 2.3, GanP 2.3.
 [NEXT] **JaP: number 1 in ROIN.**
 [NEXT]
 

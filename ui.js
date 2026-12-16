@@ -356,7 +356,7 @@ export class UI {
         const vals = B.data.map(x => x[1]), hi = Math.max(...vals), lo = Math.min(...vals) - (hi - Math.min(...vals)) * 0.6;
         w = h('div', { class: 'gl-bars' }, h('p', { class: 'gb-title' }, '📊 ', B.title),
           h('div', { class: 'gb-plot' }, B.data.map(([n, v], k) => h('div', { class: 'gb-col' + (n === B.home ? ' home' : ''), style: `--k:${k};--h:${(12 + 88 * (v - lo) / (hi - lo)).toFixed(1)}%` },
-            h('div', { class: 'gb-bar' }, h('b', {}, v.toFixed(2)), n === B.home ? h('span', { class: 'gb-win' }, '🏆 ', B.win) : null), h('em', {}, n)))));
+            h('div', { class: 'gb-bar' }, h('b', {}, String(v)), n === B.home ? h('span', { class: 'gb-win' }, '🏆 ', B.win) : null), h('em', {}, n)))));
         place(w, B.slot); slide.append(w);
       }
       void w.offsetWidth; w.classList.add('on');

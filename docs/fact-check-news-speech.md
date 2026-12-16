@@ -146,7 +146,7 @@ February 2026: the **Mobility BPS Award**. Two categories: Value Stream, and Eve
 ### Report 10: BPS Maturity Score (1:00)
 **FIELD REPORTER:**
 Last question from the floor: where does JaP really stand?
-[NEXT] BPS assessment across ROIN: JaP **2.42**, NhP1 2.34, BidP 2.32, NaP 2.31…
+[NEXT] BPS assessment across ROIN: JaP **2.42**, NhP1 2.34, NaP 2.3, GanP 2.3…
 [NEXT] **JaP is number 1 in ROIN.**
 That's the report from the Gemba. Kamal, back to you in the studio.
 [NEXT]
