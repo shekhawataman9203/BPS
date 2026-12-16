@@ -769,6 +769,16 @@ export class UI {
 
   // ------------------------------------------------------------ rail / progress
   setChapter(i) {
+    // newsroom frame: every chapter is a segment of BPS Fact Check
+    { const nf = $('#newsframe'), F = this.data.factCheck || {}, id = CHAPTERS[i].id;
+      if (nf) {
+        if (!nf.dataset.built && F.ticker) { nf.dataset.built = '1'; const txt = F.ticker.join('     •     ') + '     •     '; $('.nf-track', nf).append(h('span', {}, txt), h('span', { 'aria-hidden': 'true' }, txt));
+          const ck = $('.nf-clock', nf), tick = () => { const d = new Date(); ck.textContent = 'JaP · ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }; tick(); setInterval(tick, 20000); }
+        const on = !['opening', 'factcheck'].includes(id);
+        document.body.classList.toggle('newsframe', on); document.body.dataset.nf = id;
+        $('.nf-num', nf).textContent = 'SEGMENT ' + pad(i); $('.nf-name', nf).textContent = CHAPTERS[i].title;
+        nf.classList.remove('swap'); void nf.offsetWidth; nf.classList.add('swap');
+      } }
     this.chapter = i; this.closeDetail(); if (this.screenView) this.toggleScreenView(false);
     document.querySelectorAll('.station').forEach(b => { const k = +b.dataset.i; b.classList.toggle('done', k < i); b.classList.toggle('current', k === i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
     $('#hudChapter').textContent = i ? `${pad(i)} / ${pad(CHAPTERS.length - 1)}` : '';
