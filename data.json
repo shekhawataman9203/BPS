@@ -2457,7 +2457,7 @@
             "kpi": "SCIP completion rate",
             "target": ">90%",
             "ytd": "80%",
-            "new": true
+            "new": false
           },
           {
             "el": "Everybody's CIP",
@@ -2530,15 +2530,15 @@
             "el": "Waste-free, stable flow",
             "name": "TPM maturity ≥ Level 3",
             "q": [
-              "MAEs at S4: 12/45",
-              "24/45",
-              "36/45",
-              "45/45"
+              "MAEs at S4: 12/47",
+              "24/47",
+              "36/47",
+              "47/47"
             ],
             "kpi": "No. of MAEs at S4",
-            "target": "45",
+            "target": "47",
             "ytd": "",
-            "new": true
+            "new": false
           },
           {
             "el": "CIP in indirect areas",
@@ -2552,7 +2552,7 @@
             "kpi": "Indirect function involvement",
             "target": "100%",
             "ytd": "",
-            "new": true
+            "new": false
           },
           {
             "el": "CIP in indirect areas",
@@ -2605,7 +2605,7 @@
             "kpi": "No. of platform projects",
             "target": "04",
             "ytd": "",
-            "new": true
+            "new": false
           },
           {
             "el": "Investment efficiency",
@@ -2630,8 +2630,8 @@
               "07",
               "10"
             ],
-            "kpi": "VE MOC · NHA MOC",
-            "target": "TBD · TBD",
+            "kpi": "VE MOC / NHA MOC",
+            "target": "TBD",
             "ytd": "",
             "new": false
           },
@@ -2647,7 +2647,7 @@
             "kpi": "Digital maturity (with new questionnaire)",
             "target": "80%",
             "ytd": "",
-            "new": true
+            "new": false
           }
         ]
       }
