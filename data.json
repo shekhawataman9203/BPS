@@ -2337,7 +2337,10 @@
             "big": "Digital W/H Management · Dock Yard Management · Vehicle Scheduling"
           },
           {
-            "blank": true
+            "icon": "🤖",
+            "label": "Automation",
+            "big": "Automated Balanced Workstations",
+            "sub": "M/TMP1 solution"
           }
         ]
       }
