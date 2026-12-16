@@ -778,6 +778,66 @@ export function buildFactory(scene, renderer, data = {}) {
     const c2 = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), leafM); c2.position.set(0.4, 3.9, 0.2); t.add(c2);
     shadows(t, true, false);
   }
+  // ---------- smart city around the plant (on the greenery) ----------
+  {
+    const city = new THREE.Group(); city.name = 'smart-city'; out.add(city);
+    const rnd = (() => { let x = 1234567; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
+    // window texture: glass facade with lit windows
+    const winCT = new CanvasTex(256, 512, (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#2b4f7a'); g.addColorStop(1, '#14263f'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 32) { ctx.fillStyle = 'rgba(230,240,250,0.85)'; ctx.fillRect(0, y, w, 4); for (let x = 0; x < w; x += 32) { ctx.fillStyle = 'rgba(200,220,240,0.35)'; ctx.fillRect(x, y, 2, 32); if (rnd() < 0.3) { ctx.fillStyle = rnd() < 0.7 ? 'rgba(255,226,150,0.55)' : 'rgba(140,215,255,0.5)'; ctx.fillRect(x + 3, y + 6, 27, 24); } } }
+    });
+    winCT.tex.wrapS = winCT.tex.wrapT = THREE.RepeatWrapping;
+    const glassM = new THREE.MeshStandardMaterial({ map: winCT.tex, emissive: 0xffffff, emissiveMap: winCT.tex, emissiveIntensity: 0.35, roughness: 0.15, metalness: 0.6 });
+    const whiteM = mat(0xe9edf2, { rough: 0.5 }), roofM = mat(0x3a4048, { rough: 0.7 }), solarM = mat(0x1c3f8f, { rough: 0.2, metal: 0.6 }), ledM = glow(0x29d3ff, 2.2);
+    const roadM = mat(0x464b52, { rough: 0.9 }), lineM = mat(0xf2f2f2, { rough: 0.6 });
+    const free = (x, z, r) => !(x > -44 - r && x < 44 + r && z > -42 - r && z < 64 + r) && !(Math.abs(x) < 16 + r && z > 30); // keep the plant, its lawn and the gate approach clear
+    // ring road with lane markings
+    const road = (x0, z0, x1, z1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1 - x0) || 6, Math.abs(z1 - z0) || 6), roadM); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, 0.005, (z0 + z1) / 2); m.receiveShadow = true; city.add(m); };
+    road(-104, -44, 104, -38); road(-104, 70, -18, 76); road(18, 70, 104, 76); road(-50, -44, -44, 76); road(44, -44, 50, 76);
+    // towers and blocks
+    const blocks = [];
+    for (let i = 0; i < 400 && blocks.length < 70; i++) {
+      const x = -105 + rnd() * 210, z = -108 + rnd() * 210, w = 6 + rnd() * 8, d = 6 + rnd() * 8;
+      if (!free(x, z, Math.max(w, d) / 2 + 2)) continue;
+      if ((Math.abs(z + 41) < d / 2 + 4) || (Math.abs(z - 73) < d / 2 + 4) || (Math.abs(Math.abs(x) - 47) < w / 2 + 4)) continue; // not on the roads
+      if (blocks.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + 3 && Math.abs(b.z - z) < (b.d + d) / 2 + 3)) continue;
+      const far = Math.hypot(x, z - 10), hgt = 8 + rnd() * 16 + Math.max(0, far - 60) * 0.35 * rnd();
+      blocks.push({ x, z, w, d, h: hgt });
+    }
+    blocks.forEach((b, k) => {
+      const g = new THREE.Group(); g.position.set(b.x, 0, b.z); city.add(g);
+      const geo = new THREE.BoxGeometry(b.w, b.h, b.d); const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * b.w / 14, uv.getY(i) * b.h / 22);
+      const body = new THREE.Mesh(geo, glassM); body.position.y = b.h / 2; g.add(body);
+      box(b.w + 0.3, 0.5, b.d + 0.3, roofM, 0, b.h + 0.25, 0, g);
+      box(b.w + 0.05, 0.12, b.d + 0.05, ledM, 0, b.h - 0.6, 0, g); // LED crown
+      if (k % 3 === 0) { const t2 = b.h * (0.35 + rnd() * 0.3); box(b.w * 0.6, t2, b.d * 0.6, glassM, 0, b.h + t2 / 2 + 0.5, 0, g); box(b.w * 0.62, 0.1, b.d * 0.62, ledM, 0, b.h + t2 + 0.4, 0, g); }
+      else if (k % 3 === 1) { for (let i = 0; i < 3; i++) { const p = box(b.w * 0.8, 0.08, b.d * 0.22, solarM, 0, b.h + 0.8, (i - 1) * b.d * 0.28, g); p.rotation.x = -0.35; } } // solar roof
+      else { const gr = new THREE.Mesh(new THREE.BoxGeometry(b.w * 0.85, 0.3, b.d * 0.85), mat(0x4f9a58, { rough: 0.9 })); gr.position.y = b.h + 0.65; g.add(gr); } // green roof
+      shadows(g, true, false);
+    });
+    // wind turbines on the far side
+    const blades = [];
+    for (const [x, z] of [[-90, -80], [-70, -92], [80, -85], [96, -60], [-96, 40]]) {
+      const g = new THREE.Group(); g.position.set(x, 0, z); city.add(g);
+      cyl(0.35, 0.6, 26, whiteM, 12, g).position.y = 13;
+      box(1.2, 1, 2.4, whiteM, 0, 26.2, 0, g);
+      const hub = new THREE.Group(); hub.position.set(0, 26.2, 1.3); g.add(hub);
+      for (let i = 0; i < 3; i++) { const bl = box(0.45, 11, 0.12, whiteM, 0, 5.5, 0); const pv = new THREE.Group(); pv.rotation.z = i * Math.PI * 2 / 3; pv.add(bl); hub.add(pv); }
+      g.rotation.y = Math.atan2(-x, -z); blades.push(hub);
+    }
+    // street lights along the front road
+    for (let x = -100; x <= 100; x += 12) { if (Math.abs(x) < 20) continue; for (const z of [69, 77]) { cyl(0.08, 0.1, 5, roofM, 6, city).position.set(x, 2.5, z); box(0.9, 0.12, 0.3, glow(0xfff2c8, 2.5), x, 5, z, city); } }
+    // electric cars driving on the ring roads
+    const carCols = [0xE20015, 0xffffff, 0x29d3ff, 0x1E9E3C, 0xffcc33, 0x2f3540];
+    const lanes = [{ a: [-104, -42.5], b: [104, -42.5] }, { a: [104, -39.5], b: [-104, -39.5] }, { a: [-104, 71.5], b: [-18, 71.5] }, { a: [104, 74.5], b: [18, 74.5] }, { a: [-48.5, -44], b: [-48.5, 76] }, { a: [45.5, 76], b: [45.5, -44] }];
+    const cars = [];
+    lanes.forEach((L, li) => { for (let k = 0; k < 4; k++) { const c = new THREE.Group(); box(2, 0.7, 1, mat(carCols[(li + k) % carCols.length], { rough: 0.35, metal: 0.5 }), 0, 0.55, 0, c); box(1.1, 0.5, 0.9, mat(0x1d2a38, { rough: 0.2, metal: 0.6 }), -0.1, 1.1, 0, c); box(0.05, 0.18, 0.7, glow(0xffffff, 2), 1.02, 0.6, 0, c); city.add(c); cars.push({ c, L, u: k / 4 + rnd() * 0.1, v: 0.035 + rnd() * 0.02 }); } });
+    anim.push((dt, t) => {
+      blades.forEach((h, i) => { h.rotation.z = t * (0.9 + i * 0.07); });
+      cars.forEach(o => { o.u = (o.u + o.v * dt) % 1; const [ax, az] = o.L.a, [bx, bz] = o.L.b; o.c.position.set(ax + (bx - ax) * o.u, 0, az + (bz - az) * o.u); o.c.rotation.y = Math.atan2(-(bz - az), bx - ax); });
+    });
+  }
   // façade: glass band, plant signs left (NHA) and right (VE Pump)
   const fz = HALL.z1 + 0.16;
   box(W - 0.4, 1.3, 0.05, glow(0xcfe6ff, 0.75), 0, 9.3, fz + 0.01, out);
