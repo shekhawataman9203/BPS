@@ -88,10 +88,10 @@ async function boot() {
   composer.addPass(new OutputPass());
 
   // ---------- quality ----------
-  const Q = { high: { dpr: 1.5, shadow: 2048, bloom: true, shadows: true, ao: false }, medium: { dpr: 1.25, shadow: 1024, bloom: true, shadows: true, ao: false }, low: { dpr: 1, shadow: 512, bloom: false, shadows: false, ao: false } };
+  const Q = { high: { dpr: 1.5, shadow: 2048, bloom: true, shadows: true, ao: false }, medium: { dpr: 1.25, shadow: 1024, bloom: false, shadows: true, ao: false }, low: { dpr: 1, shadow: 512, bloom: false, shadows: false, ao: false } };
   // ?quality=low|medium|high in the URL forces a level (handy on weak laptops or projectors)
   const qParam = new URLSearchParams(location.search).get('quality');
-  let quality = Q[qParam] ? qParam : isCoarse ? 'medium' : 'high';
+  let quality = Q[qParam] ? qParam : 'medium'; // smooth by default; ?quality=high for extra glow
   const applyQuality = () => {
     const q = Q[quality];
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, q.dpr));
@@ -200,6 +200,13 @@ async function boot() {
       if (fpsCheck > 3) { const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; fpsCheck = 0; if (!hidden3d && !qParam && fps < 40 && quality !== 'low' && (app.qSteps = (app.qSteps || 0) + 1) <= 2) { quality = quality === 'high' ? 'medium' : 'low'; applyQuality(); } }
     }
   }
+  // warm-up: make everything visible for one compile pass (shaders and textures), then restore
+  try {
+    const hidden = []; scene.traverse(o => { if (!o.visible) { hidden.push(o); o.visible = true; } });
+    renderer.compile(scene, camera);
+    scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(mt => ['map', 'emissiveMap', 'normalMap', 'roughnessMap'].forEach(k => { if (mt[k] && renderer.initTexture) renderer.initTexture(mt[k]); })); });
+    hidden.forEach(o => { o.visible = false; });
+  } catch (e) { /* warm-up is optional */ }
   frame();
   window.__app = app; // handy for debugging in the console
 }
