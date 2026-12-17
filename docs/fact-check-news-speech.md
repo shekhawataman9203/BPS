@@ -244,7 +244,7 @@ These are claims about the future. So we make them checkable, with targets.
 - **30** ideas per associate, up from 28
 - **16 speed weeks and 12 scrum projects**
 - DLPC maturity **above 90%**, up from 70%
-- **7** VSDiA projects, up from 3
+- **7** VSDiA projects, up from 4
 
 Notice something? The 2026 gaps (Agile, DLR, de-risking) each have a target here. **That is how a gap becomes a plan.**
 

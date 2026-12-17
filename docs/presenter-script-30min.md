@@ -146,7 +146,7 @@ Good morning, JaP. Many things are being said about BPS GO!+ in 2026. Today we c
 - **30** ideas per associate (from 28)
 - Agile: **16 speed weeks + 12 scrum projects**
 - DLPC maturity of BPS elements **> 90%** (from 70%)
-- **7** VSDiA projects (from 3)
+- **7** VSDiA projects (from 4)
 
 ### 19 · Hunt Runner Project @ ROIN (1:00 · total 22:30)
 Our platform projects for ROIN:
